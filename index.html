@@ -154,7 +154,7 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 @media(max-width:720px) and (min-width:441px){.page-info>strong{font-size:16px}.page-info p{font-size:11px}.page-info{gap:4px;padding:7px}.page-url{padding:5px}}
 
 .page-header,main,footer{max-width:2240px}
-.page-header .ivi-logo .logo-white-tail{filter:drop-shadow(0 1px 1.15px #3832429a)}
+
 .stage-scroll.has-extra{max-height:min(70vh,710px)}
 #focus-frame{pointer-events:none;fill:none;stroke:var(--accent);stroke-width:3}
 .padgrid button,.remote-reset{transition:background-color 180ms ease,color 180ms ease}
@@ -168,10 +168,12 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 .plain-rules .info-tile{grid-template-rows:minmax(0,1fr)}
 .plain-rules .ref-head{align-content:space-between}
 .info-tile.ref-example{aspect-ratio:1;align-content:stretch;min-height:0;grid-template-rows:auto minmax(0,1fr)}
-.ref-example>svg,.ref-example>.guide-preview{width:auto;height:100%;max-width:100%;min-height:0;aspect-ratio:1;justify-self:center;align-self:start}
+.ref-example>svg,.ref-example>.guide-preview{width:100%;height:100%;max-width:100%;min-height:0;aspect-ratio:auto;justify-self:stretch;align-self:stretch}
 .guide-figure{grid-template-rows:minmax(0,1fr) auto}
 @media(max-width:720px){.width-setting{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.padgrid button,.remote-reset{transition:none}}
+
+.stage-label{font:700 var(--stage-label-size,19px)/1 "Ivi Display","Ivi Sans",Arial,sans-serif;paint-order:stroke;stroke-width:6px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -231,39 +233,28 @@ function choose(cells,s,key){
  const to=pool.filter(c=>c.r===row).sort((a,b)=>gapTo(x,a)-gapTo(x,b)||Math.abs(center(a)-x)-Math.abs(center(b)-x)||a.x-b.x)[0];
  return {id:to.id,x,axis:'v'};
 }
-function pathFor(a,b,key){
- const x=center(a),z=center(b),y=mid(a),t=mid(b);
- if(key==='ArrowDown'||key==='ArrowUp'){
-  const down=key==='ArrowDown',s=down?a.y+a.h+1:a.y-1,e=down?b.y-2:b.y+b.h+2,m=(s+e)/2;
-  return 'M'+x+' '+s+'V'+m+'H'+z+'V'+e;
- }
- const right=key==='ArrowRight',s=right?end(a)+1:a.x-1,e=right?b.x-2:end(b)+2,m=(s+e)/2;
- return 'M'+s+' '+y+'H'+m+'V'+t+'H'+e;
+function routePath(a,b){
+ const ax=center(a),bx=center(b),ay=mid(a)+15,by=mid(b)-15,lead=(by-ay)*0.57;
+ return 'M'+ax+' '+ay+' C'+ax+' '+(ay+lead)+' '+bx+' '+(by-lead)+' '+bx+' '+by;
 }
 function diagram(cells,opts={}){
- const id='mark'+(++seq), active=opts.active, moves=opts.moves||[], marked=new Set(moves.flatMap(m=>[m.from,m.to]));
- const start=moves[0]?.from, selected=cells.find(c=>c.id===active);
- const axis=opts.axis??(opts.interactive&&selected?center(selected):null);
- let html='<defs><marker id="'+id+'" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9Z" fill="#1455cf"/></marker></defs>';
- if(typeof axis==='number')html+='<path data-center-guide="true" d="M'+axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="#7195d5" stroke-dasharray="4 5"/>';
+ const id='mark'+(++seq), marker=opts.markerSize??7;
+ const preview=opts.preview, current=cells.find(c=>c.id===opts.active);
+ const dest=preview&&cells.find(c=>c.id===preview);
+ let cards='',labels='';
  for(const c of cells){
-  const sel=c.id===active, via=c.id===start||marked.has(c.id)||sel;
-  const stroke='none';
-  html+='<g '+(opts.interactive&&!c.hidden?'data-cell="'+c.id+'" tabindex="0" role="button" aria-label="'+E(c.label)+'" aria-pressed="'+sel+'" style="cursor:pointer"':'')+'><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="5" fill="'+(c.hidden?'#edf1f6':sel?'#e1edff':via?'#edf4ff':'#f1f3f6')+'" stroke="'+stroke+'" stroke-width="'+(sel?3:1.75)+'" '+(c.hidden?'stroke-dasharray="5 5"':'')+'/>';
-  if(!c.hidden)html+='<path d="M'+(c.x+4)+' '+(c.y+5)+'L'+(end(c)-4)+' '+(c.y+c.h-5)+' M'+(end(c)-4)+' '+(c.y+5)+'L'+(c.x+4)+' '+(c.y+c.h-5)+'" stroke="#dbe2ea" fill="none"/>';
-  if(!opts.mini){
-   const label=c.hidden?'Скрыта':c.label,w=Math.min(c.w-8,Math.max(28,label.length*11));
-   const lineY=mid(c);
-   html+='<rect x="'+(center(c)-w/2)+'" y="'+(lineY-11)+'" width="'+w+'" height="22" rx="4" fill="'+(sel?'#e1edff':via?'#edf4ff':'#f1f3f6')+'"/><text x="'+center(c)+'" y="'+lineY+'" text-anchor="middle" dominant-baseline="central" font-family="Ivi Sans, Arial, sans-serif" font-size="18" font-weight="'+(via?750:520)+'" fill="'+(via?'#104bb8':'#455a77')+'">'+E(label)+'</text>';
-  }
-  html+='</g>';
+  const sel=c.id===opts.active, suggested=c.id===dest?.id;
+  const fill=sel?'#e1edff':suggested?'#edf4ff':'#f1f3f6';
+  cards+='<g data-cell="'+c.id+'" tabindex="0" role="button" aria-label="'+E(c.label)+'" aria-pressed="'+sel+'" style="cursor:pointer"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="5" fill="'+fill+'"/></g>';
+  labels+='<text x="'+center(c)+'" y="'+mid(c)+'" class="stage-label" text-anchor="middle" dominant-baseline="central" fill="'+(sel?'#104bb8':suggested?'#1854b8':'#455a77')+'" stroke="'+fill+'">'+E(c.label)+'</text>';
  }
- for(const m of moves){
-  const a=cells.find(c=>c.id===m.from),b=cells.find(c=>c.id===m.to);if(!a||!b)continue;
-  const d=pathFor(a,b,m.key);
-  html+='<path d="'+d+'" stroke="#f0f4f9" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="'+d+'" stroke="#1455cf" stroke-width="'+(opts.mini?6:3.5)+'" fill="none" stroke-linejoin="round" marker-end="url(#'+id+')"/>';
+ let aids='<g pointer-events="none" aria-hidden="true">';
+ if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="#7195d5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
+ if(current&&dest){
+  aids+='<defs><marker id="'+id+'" markerWidth="'+marker+'" markerHeight="'+marker+'" refX="'+marker+'" refY="'+marker/2+'" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#1455cf"/></marker></defs>'+
+    '<path data-next-route="true" data-from="'+current.label+'" data-to="'+dest.label+'" d="'+routePath(current,dest)+'" stroke="#1455cf" stroke-width="2.25" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" marker-end="url(#'+id+')"/>';
  }
- return html;
+ return cards+aids+labels+'</g>';
 }
 for(let i=0;i<3;i++){rows[i].innerHTML=[2,3,4].map(n=>'<option'+(n===4-i?' selected':'')+'>'+n+'</option>').join('');rows[i].value=4-i;}
 function stopDemo(){if(repeat!==null){clearTimeout(repeat);repeat=null;}}
@@ -294,7 +285,10 @@ function refresh(){
  stage.parentElement.classList.toggle('has-extra',rows.length>3);
  const art=q('#stage-art'), previous=paintedId;
  const priorFills=new Map([...art.querySelectorAll('[data-cell]')].map(g=>[g.dataset.cell,[...g.querySelectorAll('rect')].map(r=>getComputedStyle(r).fill)]));
- art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),moves:last?.to?[last]:[],interactive:true});
+ const predicted=choose(all,state,'ArrowDown');
+ const suggested=all.find(c=>c.id===predicted?.id);
+ art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,markerSize:10*600/Math.max(260,stage.getBoundingClientRect().width)});
+ stage.setAttribute('aria-label',suggested?'Ряды карточек. Стрелка вниз: '+current.label+' → '+suggested.label:'Ряды карточек. Ниже нет ряда.');
  const moved=previous&&previous!==current.id;
  if(moved&&!motion.matches){
   for(const g of art.querySelectorAll('[data-cell]')){
@@ -304,7 +298,7 @@ function refresh(){
     if(fills[i]&&fills[i]!==fill)r.animate([{fill:fills[i]},{fill}],{duration:225,easing:'ease-in-out'});
    });
   }
-  art.querySelectorAll('path[stroke-linejoin]').forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:190,delay:35,easing:'ease-out',fill:'backwards'}));
+  art.querySelectorAll('[data-next-route]').forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:190,delay:35,easing:'ease-out',fill:'backwards'}));
  }
  paintFocus(current,!!moved||!!last?.to);paintedId=current.id;
  const active=stage.querySelector('[data-cell="'+current.id+'"]');
@@ -345,6 +339,12 @@ q('.tester').addEventListener('keydown',e=>{
  if(!glyph[e.key])return;
  e.preventDefault();step(e.key);
 });
+const sizeStageLabels=()=>{
+ const stage=q('#stage'),title=q('.board h1'),width=stage.getBoundingClientRect().width;
+ if(width>0)stage.style.setProperty('--stage-label-size',(parseFloat(getComputedStyle(title).fontSize)*600/width)+'px');
+};
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sizeStageLabels);observer.observe(q('#stage'));observer.observe(q('.board h1'));}
+sizeStageLabels();
 q('#stage').addEventListener('click',e=>{const cell=e.target.closest('[data-cell]');if(cell)pickCell(cell.dataset.cell);});
 q('#reset').onclick=reset;
 
