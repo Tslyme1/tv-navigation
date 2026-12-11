@@ -420,7 +420,8 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 .back-toggle input:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .back-curve{fill:none;stroke:#a29dad;stroke-width:1.55;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .back-tip{fill:#a29dad}
-.back-badge circle{fill:#494550}.back-badge path{fill:none;stroke:#e0dce5;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.back-badge rect{fill:#494550}.back-badge text{fill:#f1eef4;text-anchor:middle;dominant-baseline:central;font:650 12px "Ivi Sans",Arial,sans-serif}
+[data-shared-destination] .back-curve{stroke-dasharray:4 4}
 
 .row-actions{flex-wrap:wrap}
 .add-tall{flex:1 0 100%;min-height:31px;padding-block:3px}
@@ -558,7 +559,7 @@ function routeGeometry(a,b,unit){
   head:'M'+bx+' '+tip+' L'+(bx-half)+' '+base+' H'+(bx+half)+' Z',badgeX:(ax+bx)/2,badgeY:(ay+end)/2
  };
 }
-function backGeometry(a,b,unit){
+function backGeometry(a,b,unit,shared){
  const sameBand=a.r<=bottomRow(b)&&b.r<=bottomRow(a);
  if(sameBand){
   const dir=center(b)>center(a)?1:-1;
@@ -572,17 +573,28 @@ function backGeometry(a,b,unit){
    head:'M'+tip+' '+y+'L'+(baseX-uy*w)+' '+(baseY+ux*w)+'L'+(baseX+uy*w)+' '+(baseY-ux*w)+'Z',
    badgeX:(x1+3*p1+3*p2+endX)/8,badgeY:(y+6*high+endY)/8};
  }
- const dir=b.r>a.r?1:-1, ax=center(a),bx=center(b), ay=mid(a)+17*dir,tip=mid(b)-16*dir;
+ const dir=b.r>a.r?1:-1, from=center(a),to=center(b), ay=mid(a)+17*dir,tip=mid(b)-16*dir;
  const end=tip-3*unit*dir,base=tip-7*unit*dir,lead=(end-ay)*.57;
- return {line:'M'+ax+' '+ay+'C'+ax+' '+(ay+lead)+' '+bx+' '+(end-lead)+' '+bx+' '+end,head:'M'+bx+' '+tip+'L'+(bx-3.5*unit)+' '+base+'H'+(bx+3.5*unit)+'Z',badgeX:(ax+bx)/2,badgeY:(ay+end)/2};
+ const side=(from+to)/2>300?-1:1;
+ const ax=from+(shared?side*Math.min(30*unit,a.w*.36):0),bx=to+(shared?side*Math.min(30*unit,b.w*.36):0);
+ const extra=shared?side*22*unit:0;
+ const limit=x=>Math.min(600-5*unit,Math.max(5*unit,x));
+ const cx=limit(ax+extra),dx=limit(bx+extra), bend=shared?Math.sign(to-from)*side*-Math.min(26*unit,Math.abs(to-from)*.10)*dir:0;
+ const cy=ay+lead+bend,dy=end-lead+bend;
+ const vX=bx-dx,vY=end-dy,mag=Math.hypot(vX,vY),ux=vX/mag,uy=vY/mag,tipX=bx+ux*3*unit,tipY=end+uy*3*unit;
+ const baseX=tipX-ux*7*unit,baseY=tipY-uy*7*unit,w=3.5*unit;
+ return {line:'M'+ax+' '+ay+'C'+cx+' '+cy+' '+dx+' '+dy+' '+bx+' '+end,
+  head:'M'+tipX+' '+tipY+'L'+(baseX-uy*w)+' '+(baseY+ux*w)+'L'+(baseX+uy*w)+' '+(baseY-ux*w)+'Z',
+  badgeX:(ax+3*cx+3*dx+bx)/8,badgeY:(ay+3*cy+3*dy+end)/8};
 }
 function backOverlay(current,target,unit,shared){
  if(!current||!target)return '';
- const arrow=shared?routeGeometry(current,target,unit):backGeometry(current,target,unit);
- return '<g data-back-route="" data-to="'+E(target.label)+'">'+
-  (shared?'':'<path d="'+arrow.line+'" class="back-curve"/><path d="'+arrow.head+'" class="back-tip"/>')+
-  '<g class="back-badge" transform="translate('+arrow.badgeX+' '+arrow.badgeY+') scale('+unit+')">'+
-  '<circle r="11"/><path transform="translate(-12 -12)" d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></g></g>';
+ const arrow=backGeometry(current,target,unit,shared);
+ const labelX=Math.max(26*unit,Math.min(600-26*unit,arrow.badgeX));
+ return '<g data-back-route="" '+(shared?'data-shared-destination="" ':'')+'data-to="'+E(target.label)+'">'+
+  '<path d="'+arrow.line+'" class="back-curve"/><path d="'+arrow.head+'" class="back-tip"/>'+
+  '<g class="back-badge" transform="translate('+labelX+' '+arrow.badgeY+') scale('+unit+')">'+
+  '<rect x="-24" y="-10" width="48" height="20" rx="10"/><text x="0" y="0">Назад</text></g></g>';
 }
 function paintBack(current,target,suggested){
  q('#stage-back').innerHTML=q('#showBack').checked?backOverlay(current,target,600/Math.max(240,q('#stage').getBoundingClientRect().width),suggested?.id===target?.id):'';
@@ -812,7 +824,7 @@ function ruleSketch(type){
   tiles.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" class="rule-diagram-tile '+kind+'"/>');
   if(t)labels.push('<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" class="rule-diagram-label '+kind+'">'+E(t)+'</text>');
  }
- function guide(x,old=false){tracks.push('<path d="M'+x+' 7V131" class="rule-diagram-guide'+(old?' is-old':'')+'"/>');}
+ function guide(x,old=false,bottom=131){tracks.push('<path d="M'+x+' 7V'+bottom+'" class="rule-diagram-guide'+(old?' is-old':'')+'"/>');}
  function arrow(d){tracks.push('<path d="'+d+'" class="rule-diagram-arrow" marker-end="url(#'+id+')"/>');}
  if(type==='vertical'){
   [0,1,2].forEach(r=>[0,1,2].forEach(c=>card(14+c*76,11+r*44,68,31,String.fromCharCode(65+r)+(c+1),c===1?(['active','next','next'][r]):'')));
@@ -821,16 +833,16 @@ function ruleSketch(type){
   card(13,49,58,40,'A1','origin');card(95,49,58,40,'A2','active');card(177,49,58,40,'A3');
   arrow('M74 69H92');
  }else if(type==='nearest'){
-  for(let i=0;i<4;i++)card(13+i*57,17,51,37,'A'+(i+1),i===3?'active':'');
-  card(13,89,51,37,'B1');card(70,89,51,37,'B2','next');
-  guide(209.5);arrow('M209.5 55 C204 76 101 65 95.5 85');
+  for(let i=0;i<4;i++)card(13+i*57,13,51,34,'A'+(i+1),i===3?'active':'');
+  card(13,109,51,34,'B1');card(70,109,51,34,'B2','next');
+  guide(209.5,false,147);arrow('M209.5 51 C209.5 83 95.5 73 95.5 104');
  }else{
   card(6,25,61,34,'Меню');card(115,17,37,48,'A1','next');card(158,17,37,48,'A2');card(201,17,37,48,'A3');
-  card(6,88,61,34,'Экран');card(115,80,37,48,'B1');card(158,80,37,48,'B2','active');card(201,80,37,48,'B3');
-  arrow('M72 42H111');arrow('M72 105 H100 C119 105 102 137 123 137 H164 Q176 137 176 131');
+  card(6,88,61,34,'Экран');card(115,80,37,43,'B1');card(158,80,37,43,'B2','active');card(201,80,37,43,'B3');
+  arrow('M72 42H111');arrow('M72 105 H88 Q99 105 99 116 V133 Q99 146 112 146 H163 Q176.5 146 176.5 133 V128');
   labels.push('<text class="rule-diagram-caption" x="89" y="32">Вход</text>','<text class="rule-diagram-caption" x="90" y="93">Назад</text>');
  }
- return '<svg class="rule-sketch" viewBox="0 0 248 140" role="img" aria-label="'+E(title)+'"><defs><marker id="'+id+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--accent)"/></marker></defs>'+tiles.join('')+tracks.join('')+labels.join('')+'</svg>';
+ return '<svg class="rule-sketch" viewBox="0 0 248 '+(['nearest','back'].includes(type)?155:140)+'" role="img" aria-label="'+E(title)+'"><defs><marker id="'+id+'" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--accent)"/></marker></defs>'+tiles.join('')+tracks.join('')+labels.join('')+'</svg>';
 }
 const ruleCards=[
  ['vertical','В соседний ряд','Держим линию через центр стартовой карточки.'],
