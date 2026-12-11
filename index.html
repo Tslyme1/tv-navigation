@@ -256,6 +256,22 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 .anchor-note::before{content:"";width:12px;border-top:1px dashed var(--tv-guide);margin-right:1px}
 .anchor-note strong{color:var(--ink);font-weight:650}
 @media(max-width:420px){.board-meta{gap:8px}.anchor-note{font-size:11px}}
+
+.anchor-note{gap:7px}
+.anchor-note::before{display:none}
+.anchor-thumbnail{flex:none;width:84px;height:20px;display:block}
+.mini-cell{fill:#494553}
+.mini-origin{fill:#553343;stroke:#eaa0b4;stroke-width:1;vector-effect:non-scaling-stroke}
+.mini-focus{fill:#614050;stroke:var(--accent);stroke-width:1.55;vector-effect:non-scaling-stroke}
+.mini-guide{stroke:var(--tv-guide);stroke-width:1;stroke-dasharray:2 2;vector-effect:non-scaling-stroke;fill:none;pointer-events:none}
+.pad{grid-template-rows:auto minmax(0,1fr) auto}
+.mini-overview{align-self:end;width:100%;max-width:164px;display:grid;align-content:end;gap:7px;min-width:0;min-height:clamp(90px,9vw,140px)}
+.mini-overview p{font-size:11px;color:var(--muted)}
+#miniMap{display:block;width:100%;height:auto;max-height:clamp(72px,8vw,118px);overflow:visible}
+.map-surface{fill:#211f28}
+.map-window{fill:none;stroke:#c3becf;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.72}
+@media(max-width:720px){.anchor-thumbnail{width:53px;height:17px}}
+@media(max-width:470px){.pad{grid-template-rows:auto auto}.mini-overview{grid-column:1/-1;margin-top:12px}.anchor-note{gap:4px}}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -266,13 +282,13 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
 <div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button></div>
-</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1><div class="board-meta"><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div><span class="anchor-note" id="anchorNote">Пунктир от <strong id="anchorName"></strong></span></div></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
+</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1><div class="board-meta"><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div><span class="anchor-note" id="anchorNote"><svg class="anchor-thumbnail" id="anchorMini" viewBox="0 0 110 26" aria-hidden="true"></svg><span>Пунктир от <strong id="anchorName"></strong></span></span></div></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="ok" aria-hidden="true">OK</span>
 <button type="button" aria-label="Вправо" data-key="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" aria-label="Вниз" data-key="ArrowDown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-</div><button type="button" id="reset" class="remote-reset" title="Сбросить фокус к началу" aria-label="Сначала"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></svg></button></div></div></div></div></section>
+</div><button type="button" id="reset" class="remote-reset" title="Сбросить фокус к началу" aria-label="Сначала"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></svg></button></div><div class="mini-overview" aria-labelledby="miniMapTitle"><p id="miniMapTitle">Карта рядов</p><svg id="miniMap" viewBox="0 0 160 60" role="img"></svg></div></div></div></div></section>
 <section id="layout" aria-labelledby="rulesTitle"><h2 id="rulesTitle">Правила переходов</h2>
 
 <ol class="plain-rules" id="rules"></ol>
@@ -282,13 +298,13 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 <script>
 'use strict';
 const q=(s)=>document.querySelector(s), glyph={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'};
-const rows=[q('#r0'),q('#r1'),q('#r2')], ROW_LIMIT=26, MIN_CELLS=1, MAX_CELLS=4, ROW_HEIGHT=113, CARD_HEIGHT=103, EDGE=3;
+const rows=[q('#r0'),q('#r1'),q('#r2')], ROW_LIMIT=26, MIN_CELLS=1, MAX_CELLS=6, ROW_HEIGHT=113, CARD_HEIGHT=103, EDGE=3;
 let seq=0,all=[],state=null,last=null,history=[],repeat=null;
 const center=c=>c.x+c.w/2, mid=c=>c.y+c.h/2, end=c=>c.x+c.w;
 const E=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
 const heightFor=n=>(n-1)*ROW_HEIGHT+CARD_HEIGHT+2*EDGE;
 function layout(counts,mode='fill',hidden=false){
- const gaps=10,W=600-EDGE*2,equal=(W-3*gaps)/4;
+ const gaps=10,W=600-EDGE*2,largest=Math.max(4,...counts),equal=(W-(largest-1)*gaps)/largest;
  return counts.flatMap((n,r)=>{
   const weights=mode==='mix'?Array.from({length:n},(_,i)=>i===(r+1)%n?1.8:1):Array(n).fill(1);
   let x=EDGE;const unit=(W-(n-1)*gaps)/weights.reduce((a,b)=>a+b,0);
@@ -375,6 +391,7 @@ function refresh(){
  const predicted=choose(all,state,'ArrowDown');
  const anchor=all.find(c=>c.id===state.anchor)??current;
  q('#anchorName').textContent=anchor.label;
+ drawMiniatures(current,anchor);
  const suggested=all.find(c=>c.id===predicted?.id);
  art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,screenUnit:600/Math.max(240,stage.getBoundingClientRect().width)});
  stage.setAttribute('aria-label',suggested?'Ряды карточек. Стрелка вниз: '+current.label+' → '+suggested.label:'Ряды карточек. Ниже нет ряда.');
@@ -394,8 +411,13 @@ function refresh(){
  if(keep)active?.focus({preventScroll:true});
  if(active){
   const scroller=q('.stage-scroll'), viewport=scroller.getBoundingClientRect(), rect=active.getBoundingClientRect();
-  if(rect.bottom>viewport.bottom)scroller.scrollTo({top:scroller.scrollTop+rect.bottom-viewport.bottom+3,behavior:motion.matches||!moved?'instant':'smooth'});
-  else if(rect.top<viewport.top)scroller.scrollTo({top:scroller.scrollTop-(viewport.top-rect.top+3),behavior:motion.matches||!moved?'instant':'smooth'});
+  const maxScroll=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+  let target=null;
+  if(current.r===0&&scroller.scrollTop>0)target=0;
+  else if(current.r===rows.length-1&&scroller.scrollTop<maxScroll)target=maxScroll;
+  else if(rect.bottom>viewport.bottom)target=scroller.scrollTop+rect.bottom-viewport.bottom+3;
+  else if(rect.top<viewport.top)target=scroller.scrollTop-(viewport.top-rect.top+3);
+  if(target!==null)scroller.scrollTo({top:target,behavior:motion.matches||!moved?'instant':'smooth'});
  }
  const route=q('#status');route.textContent=history.join('  ');
  route.scrollLeft=route.scrollWidth;
@@ -430,6 +452,22 @@ q('.tester').addEventListener('keydown',e=>{
  if(!glyph[e.key])return;
  e.preventDefault();step(e.key);
 });
+let miniMapHeight=60;
+function drawMiniatures(current,anchor){
+ const anchorRow=all.filter(c=>c.r===anchor.r);
+ const thumb=q('#anchorMini'),scale=102/600;
+ const x=x=>4+x*scale;
+ thumb.innerHTML=anchorRow.map(c=>'<rect x="'+x(c.x)+'" y="6" width="'+(c.w*scale)+'" height="14" rx="3" class="'+(c.id===anchor.id?'mini-origin':'mini-cell')+'"/>').join('')+
+  '<path d="M'+x(center(anchor))+' 2V24" class="mini-guide"/>';
+ const map=q('#miniMap'),pitch=Math.min(16,144/rows.length),unit=150/600;
+ miniMapHeight=8+pitch*rows.length;
+ map.setAttribute('viewBox','0 0 160 '+miniMapHeight);
+ map.setAttribute('aria-label','Все ряды. В фокусе '+current.label+'. Пунктир от '+anchor.label+'.');
+ map.innerHTML='<rect class="map-surface" x="0" y="0" width="160" height="'+miniMapHeight+'" rx="6"/>'+
+  all.map(c=>'<rect x="'+(5+c.x*unit)+'" y="'+(5+c.r*pitch)+'" width="'+(c.w*unit)+'" height="'+Math.max(3,pitch-2)+'" rx="2" class="'+(c.id===current.id?'mini-focus':c.id===anchor.id?'mini-origin':'mini-cell')+'" data-map-cell="'+c.label+'"/>').join('')+
+  '<path d="M'+(5+center(anchor)*unit)+' 2V'+(miniMapHeight-2)+'" class="mini-guide"/>'+
+  '<rect id="mapWindow" x="2" width="156" rx="4" class="map-window"/>';
+}
 function updateStageHint(){
  const v=q('.stage-viewport'), sc=q('.stage-scroll'), thumb=q('.scroll-thumb');
  const max=Math.max(0,sc.scrollHeight-sc.clientHeight), pos=Math.max(0,sc.scrollTop);
@@ -437,6 +475,13 @@ function updateStageHint(){
  const thumbHeight=Math.min(sc.clientHeight,Math.max(28,sc.clientHeight*sc.clientHeight/Math.max(1,sc.scrollHeight)));
  thumb.style.height=thumbHeight+'px';
  thumb.style.transform='translateY('+(max>1?Math.max(0,Math.min(1,pos/max))*(sc.clientHeight-thumbHeight):0)+'px)';
+ const mapWindow=q('#mapWindow');
+ if(mapWindow){
+  const scale=(miniMapHeight-4)/Math.max(sc.clientHeight,sc.scrollHeight,1);
+  mapWindow.setAttribute('y',2+Math.min(pos,max)*scale);
+  mapWindow.setAttribute('height',Math.max(2,Math.min(miniMapHeight-4,sc.clientHeight*scale)));
+  mapWindow.style.display=max>1?'':'none';
+ }
 }
 function updateHistoryHint(){
  const h=q('#status'), v=q('.history-viewport');
