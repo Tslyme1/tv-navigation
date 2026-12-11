@@ -174,6 +174,64 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 @media(prefers-reduced-motion:reduce){.padgrid button,.remote-reset{transition:none}}
 
 .stage-label{font:700 var(--stage-label-size,19px)/1 "Ivi Display","Ivi Sans",Arial,sans-serif;paint-order:stroke;stroke-width:6px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+.board-heading{flex-wrap:wrap}
+.board-title{flex:1 1 270px;min-width:0}
+.board-title .status{white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:1.45em;height:1.45em;max-height:1.45em;margin-top:0}
+.history-viewport{position:relative;min-width:0;margin-top:7px}
+.history-viewport::before,.history-viewport::after{content:"";position:absolute;inset-block:0;width:17px;pointer-events:none;opacity:0;z-index:1;transition:opacity 160ms ease}
+.history-viewport::before{left:0;background:linear-gradient(to right,#fff,#fff0)}
+.history-viewport::after{right:0;background:linear-gradient(to left,#fff,#fff0)}
+.history-viewport[data-more-left=true]::before,.history-viewport[data-more-right=true]::after{opacity:1}
+.stage-viewport{position:relative;aspect-ratio:600 / 335;width:100%;margin-top:18px}
+.stage-scroll{position:absolute;inset:0;margin:0;max-height:none;overflow-y:auto;scrollbar-width:none}
+.stage-viewport::before,.stage-viewport::after{content:"";position:absolute;inset-inline:0;height:clamp(22px,6%,54px);pointer-events:none;z-index:1;opacity:0;transition:opacity 180ms ease}
+.stage-viewport::before{top:0;background:linear-gradient(to bottom,#fff,#fff0)}
+.stage-viewport::after{bottom:0;background:linear-gradient(to top,#fff,#fff0)}
+.stage-viewport[data-more-above=true]::before,.stage-viewport[data-more-below=true]::after{opacity:1}
+.scroll-track{display:none;pointer-events:none;position:absolute;inset-block:0;right:-9px;width:3px;border-radius:4px;background:#eeedf1}
+.stage-viewport[data-scrollable=true] .scroll-track{display:block}
+.scroll-thumb{display:block;width:100%;border-radius:4px;background:#b8b5c2}
+.config-panel .controls{max-height:max(230px,calc(var(--stage-room,335px) - 74px));overflow:auto;scrollbar-width:none;padding:3px;margin:-3px}
+.picker-menu.floating-picker{position:fixed;inset:auto;z-index:10}
+@media(max-width:720px){.board-title{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.stage-viewport::before,.stage-viewport::after,.history-viewport::before,.history-viewport::after{transition:none}}
+
+/* Dark theme: neutral surfaces and the Ivi accent. */
+:root{
+ color-scheme:dark;--page:#100f14;--paper:#1b1920;--surface:#26242d;--ink:#f7f5fa;--muted:#bbb8c7;--accent:#ff6489;
+ --tv-cell:#292730;--tv-cell-focus:#402331;--tv-cell-next:#322732;--tv-focus-text:#fff2f6;--tv-next-text:#ffc5d4;--tv-text-muted:#e7e3ef;--tv-guide:#d997ac
+}
+.config-panel,.board,#layout,#refs,.pad{background:var(--paper)}
+.pad>.ivi-logo{color:#8f8b9b}
+.padgrid,.remote-reset{background:#302e38;color:var(--ink)}
+.padgrid button{color:#f3eef7}
+.padgrid .ok{background:#44414f;color:#fff}
+.padgrid button:hover,.remote-reset:hover{background:#4b4754}
+.padgrid button[data-on=true]{color:#fff;background:#d8003a}
+.row-action,.picker-trigger,.width-setting .picker-trigger{background:#302e38;color:var(--ink)}
+.row-action:hover,.picker-trigger:hover,.picker-trigger[aria-expanded=true],.width-setting .picker-trigger:hover,.width-setting .picker-trigger[aria-expanded=true]{background:#3d3947}
+.picker-trigger svg,.picker-option svg{color:#c8c3d2}
+.picker-menu{background:#2b2832;box-shadow:0 10px 24px #0007}
+.picker-option[aria-selected=true]{background:#483541;color:#fff}
+.picker-option:hover,.picker-option:focus-visible{background:#413a48}
+.brand-icon,.rule-key{background:#eeeaf2;color:#8e0033}
+.info-tile.ref:hover{background:#302d37}
+.guide-preview{background:#2f2c36}
+.guide-page{background:#2f2c36}
+.guide-figure{background:#332f39}
+.guide-figure img{border-radius:8px}
+.page-url{background:#26232c;color:var(--muted)}
+.page-dots{color:#9892a2}
+.scroll-track{background:#36333e}
+.scroll-thumb{background:#807a8e}
+.stage-viewport::before{background:linear-gradient(to bottom,var(--paper),transparent)}
+.stage-viewport::after{background:linear-gradient(to top,var(--paper),transparent)}
+.history-viewport::before{background:linear-gradient(to right,var(--paper),transparent)}
+.history-viewport::after{background:linear-gradient(to left,var(--paper),transparent)}
+
+.board-heading{container-type:inline-size}
+.history-viewport{width:100%;max-width:50cqw}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -184,7 +242,7 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
 <div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls"><label>Ряд 1<select id="r0"></select></label><label>Ряд 2<select id="r1"></select></label><label>Ряд 3<select id="r2"></select></label></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button></div>
-</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1><p class="status" id="status" aria-live="polite"></p></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
+</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="ok" aria-hidden="true">OK</span>
@@ -196,7 +254,7 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 <ol class="plain-rules" id="rules"></ol>
 
 </section>
-<section id="refs" aria-labelledby="refsTitle"><h2 id="refsTitle">Примеры и источники</h2><div class="bench" id="bench"></div></section></main><footer>Исследовательская песочница. Прототип Иви не менялся. Работает локально; интернет нужен только для ссылок.</footer>
+<section id="refs" aria-labelledby="refsTitle"><h2 id="refsTitle">Примеры и источники</h2><div class="bench" id="bench"></div></section></main>
 <script>
 'use strict';
 const q=(s)=>document.querySelector(s), glyph={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'};
@@ -244,15 +302,15 @@ function diagram(cells,opts={}){
  let cards='',labels='';
  for(const c of cells){
   const sel=c.id===opts.active, suggested=c.id===dest?.id;
-  const fill=sel?'#e1edff':suggested?'#edf4ff':'#f1f3f6';
+  const fill=sel?'var(--tv-cell-focus)':suggested?'var(--tv-cell-next)':'var(--tv-cell)';
   cards+='<g data-cell="'+c.id+'" tabindex="0" role="button" aria-label="'+E(c.label)+'" aria-pressed="'+sel+'" style="cursor:pointer"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" rx="5" fill="'+fill+'"/></g>';
-  labels+='<text x="'+center(c)+'" y="'+mid(c)+'" class="stage-label" text-anchor="middle" dominant-baseline="central" fill="'+(sel?'#104bb8':suggested?'#1854b8':'#455a77')+'" stroke="'+fill+'">'+E(c.label)+'</text>';
+  labels+='<text x="'+center(c)+'" y="'+mid(c)+'" class="stage-label" text-anchor="middle" dominant-baseline="central" fill="'+(sel?'var(--tv-focus-text)':suggested?'var(--tv-next-text)':'var(--tv-text-muted)')+'" stroke="'+fill+'">'+E(c.label)+'</text>';
  }
  let aids='<g pointer-events="none" aria-hidden="true">';
- if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="#7195d5" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
+ if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="var(--tv-guide)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
  if(current&&dest){
-  aids+='<defs><marker id="'+id+'" markerWidth="'+marker+'" markerHeight="'+marker+'" refX="'+marker+'" refY="'+marker/2+'" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#1455cf"/></marker></defs>'+
-    '<path data-next-route="true" data-from="'+current.label+'" data-to="'+dest.label+'" d="'+routePath(current,dest)+'" stroke="#1455cf" stroke-width="2.25" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" marker-end="url(#'+id+')"/>';
+  aids+='<defs><marker id="'+id+'" markerWidth="'+marker+'" markerHeight="'+marker+'" refX="'+marker+'" refY="'+marker/2+'" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>'+
+    '<path data-next-route="true" data-from="'+current.label+'" data-to="'+dest.label+'" d="'+routePath(current,dest)+'" stroke="var(--accent)" stroke-width="2.25" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" marker-end="url(#'+id+')"/>';
  }
  return cards+aids+labels+'</g>';
 }
@@ -282,7 +340,7 @@ function refresh(){
  const current=all.find(c=>c.id===state.id);
  const stage=q('#stage'), keep=stage.contains(document.activeElement);
  stage.setAttribute('viewBox','0 0 600 '+heightFor(rows.length));
- stage.parentElement.classList.toggle('has-extra',rows.length>3);
+
  const art=q('#stage-art'), previous=paintedId;
  const priorFills=new Map([...art.querySelectorAll('[data-cell]')].map(g=>[g.dataset.cell,[...g.querySelectorAll('rect')].map(r=>getComputedStyle(r).fill)]));
  const predicted=choose(all,state,'ArrowDown');
@@ -309,8 +367,10 @@ function refresh(){
   else if(rect.top<viewport.top)scroller.scrollTo({top:scroller.scrollTop-(viewport.top-rect.top+3),behavior:motion.matches||!moved?'instant':'smooth'});
  }
  const route=q('#status');route.textContent=history.join('  ');
- route.scrollTop=route.scrollHeight;
+ route.scrollLeft=route.scrollWidth;
+ updateHistoryHint();
 
+ updateStageHint();
  document.querySelectorAll('[data-key]').forEach(x=>x.dataset.on=String(x.dataset.key===last?.key));
 }
 function reset(){
@@ -339,11 +399,28 @@ q('.tester').addEventListener('keydown',e=>{
  if(!glyph[e.key])return;
  e.preventDefault();step(e.key);
 });
+function updateStageHint(){
+ const v=q('.stage-viewport'), sc=q('.stage-scroll'), thumb=q('.scroll-thumb');
+ const max=Math.max(0,sc.scrollHeight-sc.clientHeight), pos=Math.max(0,sc.scrollTop);
+ v.dataset.moreAbove=String(pos>1);v.dataset.moreBelow=String(max-pos>1);v.dataset.scrollable=String(max>1);
+ const thumbHeight=Math.min(sc.clientHeight,Math.max(28,sc.clientHeight*sc.clientHeight/Math.max(1,sc.scrollHeight)));
+ thumb.style.height=thumbHeight+'px';
+ thumb.style.transform='translateY('+(max>1?Math.max(0,Math.min(1,pos/max))*(sc.clientHeight-thumbHeight):0)+'px)';
+}
+function updateHistoryHint(){
+ const h=q('#status'), v=q('.history-viewport');
+ v.dataset.moreLeft=String(h.scrollLeft>1);v.dataset.moreRight=String(h.scrollWidth-h.clientWidth-h.scrollLeft>1);
+}
+q('.stage-scroll').addEventListener('scroll',updateStageHint,{passive:true});
+q('#status').addEventListener('scroll',updateHistoryHint,{passive:true});
 const sizeStageLabels=()=>{
  const stage=q('#stage'),title=q('.board h1'),width=stage.getBoundingClientRect().width;
  if(width>0)stage.style.setProperty('--stage-label-size',(parseFloat(getComputedStyle(title).fontSize)*600/width)+'px');
+ const room=q('.stage-viewport').getBoundingClientRect().height;
+ if(room>0)q('.constructor').style.setProperty('--stage-room',room+'px');
+ updateStageHint();updateHistoryHint();
 };
-if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sizeStageLabels);observer.observe(q('#stage'));observer.observe(q('.board h1'));}
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sizeStageLabels);observer.observe(q('#stage'));observer.observe(q('.board h1'));observer.observe(q('.stage-viewport'));observer.observe(q('#status'));}
 sizeStageLabels();
 q('#stage').addEventListener('click',e=>{const cell=e.target.closest('[data-cell]');if(cell)pickCell(cell.dataset.cell);});
 q('#reset').onclick=reset;
@@ -414,7 +491,18 @@ function installPickers(selects){
    const item=document.createElement('button');item.type='button';item.role='option';item.tabIndex=-1;item.className='picker-option';item.textContent=opt.textContent;
    item.addEventListener('click',()=>commit(index));menu.append(item);return item;
   });
-  const api={wrap,close};
+  const api={wrap,close,reposition};
+  function reposition(){
+   if(menu.hidden||!menu.classList.contains('floating-picker'))return;
+   const box=button.getBoundingClientRect(), container=button.closest('.controls').getBoundingClientRect();
+   if(box.bottom<=container.top||box.top>=container.bottom){close();return;}
+   menu.style.left=box.left+'px';menu.style.width=box.width+'px';
+   const lower=innerHeight-box.bottom-10, upper=box.top-10;
+   const height=menu.scrollHeight;
+   const flip=lower<height&&upper>lower;
+   menu.style.maxHeight=Math.max(70,Math.min(220,flip?upper:lower))+'px';
+   menu.style.top=(flip?box.top-menu.offsetHeight-6:box.bottom+6)+'px';
+  }
   function sync(){
    label.textContent=select.selectedOptions[0].textContent;
    choices.forEach((item,index)=>{
@@ -426,7 +514,7 @@ function installPickers(selects){
    menu.hidden=true;button.setAttribute('aria-expanded','false');if(opened===api)opened=null;if(focus)button.focus({preventScroll:true});
   }
   function open(){
-   if(opened&&opened!==api)opened.close();opened=api;menu.hidden=false;button.setAttribute('aria-expanded','true');choices[select.selectedIndex].focus({preventScroll:true});
+   if(opened&&opened!==api)opened.close();opened=api;menu.hidden=false;button.setAttribute('aria-expanded','true');reposition();choices[select.selectedIndex].focus({preventScroll:true});
   }
   function commit(index){
    const changed=select.selectedIndex!==index;select.selectedIndex=index;sync();close(true);
@@ -444,10 +532,12 @@ function installPickers(selects){
   select.addEventListener('change',sync);select.hidden=true;sync();original.replaceWith(wrap);
   if(select.id==='widthMode'){
    const copy=document.createElement('span');copy.className='picker-copy';copy.append(caption,label);button.prepend(copy);wrap.append(button,menu,select);
-  }else wrap.append(caption,button,menu,select);
+  }else{menu.classList.add('floating-picker');wrap.append(caption,button,menu,select);}
  }
 }
 document.addEventListener('pointerdown',e=>{if(opened&&!opened.wrap.contains(e.target))opened.close();});
+window.addEventListener('scroll',()=>opened?.reposition(),{capture:true,passive:true});
+window.addEventListener('resize',()=>opened?.reposition());
 installPickers([...rows,q('#widthMode')]);
 function updateRowButtons(){
  q('#addRow').disabled=rows.length>=ROW_LIMIT;
