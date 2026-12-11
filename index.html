@@ -363,6 +363,20 @@ main{--section-gap:clamp(28px,3.8vw,60px)}
 .constructor-insights .map-heading .anchor-note,.map-heading>p{font-size:clamp(12px,1vw,14px)}
 .constructor-insights #miniMap{height:108px}
 @media(max-width:720px){.constructor-insights #miniMap{height:85px}}
+
+#rules .ref-head{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:12px}
+.rule-sketch{width:min(100%,268px);height:auto;max-height:100%;display:block;align-self:center;justify-self:center;overflow:visible}
+.rule-diagram-tile{fill:var(--tv-cell)}
+.rule-diagram-tile.active{fill:var(--tv-cell-focus);stroke:var(--accent);stroke-width:1.75}
+.rule-diagram-tile.next,.rule-diagram-tile.origin{fill:var(--tv-cell-next);stroke:#ad7184;stroke-width:1}
+.rule-diagram-tile.origin{stroke-dasharray:3 3}
+.rule-diagram-label,.rule-diagram-caption{fill:var(--tv-text-muted);font:700 12px/1 "Ivi Sans",Arial,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke-width:4;stroke-linejoin:round;stroke:var(--tv-cell)}
+.rule-diagram-label.active{fill:var(--tv-focus-text);stroke:var(--tv-cell-focus)}
+.rule-diagram-label.next,.rule-diagram-label.origin{fill:var(--tv-next-text);stroke:var(--tv-cell-next)}
+.rule-diagram-caption{fill:var(--muted);stroke:var(--paper);font-size:10px}
+.rule-diagram-guide{stroke:var(--tv-guide);stroke-dasharray:3 3;stroke-opacity:.75;fill:none}
+.rule-diagram-guide.is-old{stroke:#827b8c;stroke-opacity:.85}
+.rule-diagram-arrow{fill:none;stroke:var(--accent);stroke-width:1.65;stroke-linecap:round}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -616,17 +630,50 @@ function mark(k){
 }
 function infoCard(title,note,icon,url='',preview=''){
  const arrow='<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>';
- const head='<div class="ref-head">'+icon+'<div><strong>'+E(title)+'</strong><small>'+E(note)+'</small></div>'+(url?arrow:'')+'</div>';
+ const head='<div class="ref-head">'+icon+(url?'':preview)+'<div class="info-copy"><strong>'+E(title)+'</strong><small>'+E(note)+'</small></div>'+(url?arrow:'')+'</div>';
  if(!url)return '<li class="info-tile">'+head+'</li>';
  return '<a class="info-tile ref'+(preview?' ref-example':'')+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+head+preview+'</a>';
 }
 const ruleIcons={"vertical":"<svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M7.02246 0.265961C7.62403 -0.0886378 8.37597 -0.0886379 8.97754 0.265961L16 4.40659L15.0225 5.99936L8 1.85873L0.977539 5.99936L0 4.40659L7.02246 0.265961Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M16 1.59305L8.97754 5.73367C8.37588 6.08842 7.62412 6.08842 7.02246 5.73367L0 1.59305L0.977539 0.000274658L8 4.1409L15.0225 0.000274658L16 1.59305Z\" fill=\"currentColor\"/>\n</svg>","horizontal":"<svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M5 0.733398L1.54883 6L5 11.2666L3.67285 12L0.22168 6.7334C-0.073932 6.28216 -0.073932 5.71784 0.22168 5.2666L3.67285 0L5 0.733398Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.77832 5.2666C5.07393 5.71784 5.07393 6.28216 4.77832 6.7334L1.32715 12L0 11.2666L3.45117 6L0 0.733398L1.32715 0L4.77832 5.2666Z\" fill=\"currentColor\"/>\n</svg>","nearest":"<svg viewBox=\"0 0 16 16\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M8 9.98943H3.79297L5.65698 8.12287C6.04798 7.73112 6.04798 7.09791 5.65698 6.70615C5.26598 6.3144 4.63404 6.3144 4.24304 6.70615L0 10.9563L4.24304 15.2064C4.43804 15.4018 4.69395 15.5 4.94995 15.5C5.20595 15.5 5.46198 15.4018 5.65698 15.2064C6.04798 14.8147 6.04798 14.1815 5.65698 13.7897L3.86304 11.9933H8C8.553 11.9933 9 11.5454 9 10.9914C9 10.4373 8.553 9.98943 8 9.98943ZM11.757 0.793814C11.366 0.402062 10.734 0.402062 10.343 0.793814C9.95202 1.18556 9.95202 1.81878 10.343 2.21053L12.108 3.9779H8C7.447 3.9779 7 4.42576 7 4.97982C7 5.53388 7.447 5.98174 8 5.98174H12.236L10.342 7.87936C9.95104 8.27112 9.95104 8.90433 10.342 9.29608C10.537 9.49146 10.793 9.58968 11.049 9.58968C11.3049 9.58968 11.561 9.49146 11.756 9.29608L15.999 5.04495L11.757 0.793814Z\" fill=\"currentColor\"/>\n</svg>","back":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.87891 1.49316C5.26944 1.10272 5.90247 1.10266 6.29297 1.49316C6.68339 1.88367 6.68339 2.51672 6.29297 2.90723L3.41406 5.7998H14C17.3136 5.7998 19.9998 8.53353 20 12.2998C20 16.0663 17.3137 18.7998 14 18.7998H5C4.44772 18.7998 4 18.3521 4 17.7998C4.00021 17.2477 4.44785 16.7998 5 16.7998H14C16.2091 16.7998 18 14.811 18 12.2998C17.9998 9.78876 16.209 7.7998 14 7.7998H3.41406L6.29297 10.665C6.68327 11.0556 6.68342 11.6887 6.29297 12.0791C5.90251 12.4695 5.26942 12.4694 4.87891 12.0791L0.292969 7.49316C0.097745 7.29794 3.84355e-05 7.042 0 6.78613C0 6.53024 0.0977569 6.27435 0.292969 6.0791L4.87891 1.49316Z\" fill=\"currentColor\"/>\n</svg>"};
+function ruleSketch(type){
+ const title={
+  vertical:'Из A2 вниз в B2 по линии центра',
+  horizontal:'После шага вправо из A1 в A2 линия центра переносится на A2',
+  nearest:'Под A4 нет карточки, поэтому фокус идёт на B2',
+  back:'Из меню в A1. Из открытого экрана назад в B2.'
+ }[type];
+ const id='rule-tip-'+type;
+ const tiles=[], labels=[], tracks=[];
+ function card(x,y,w,h,t='',kind=''){
+  tiles.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" class="rule-diagram-tile '+kind+'"/>');
+  if(t)labels.push('<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" class="rule-diagram-label '+kind+'">'+E(t)+'</text>');
+ }
+ function guide(x,old=false){tracks.push('<path d="M'+x+' 7V131" class="rule-diagram-guide'+(old?' is-old':'')+'"/>');}
+ function arrow(d){tracks.push('<path d="'+d+'" class="rule-diagram-arrow" marker-end="url(#'+id+')"/>');}
+ if(type==='vertical'){
+  [0,1,2].forEach(r=>[0,1,2].forEach(c=>card(14+c*76,11+r*44,68,31,String.fromCharCode(65+r)+(c+1),c===1?(['active','next','next'][r]):'')));
+  guide(124);arrow('M124 36V55');arrow('M124 80V99');
+ }else if(type==='horizontal'){
+  card(13,49,58,40,'A1','origin');card(95,49,58,40,'A2','active');card(177,49,58,40,'A3');
+  guide(42,true);guide(124);arrow('M74 69H92');
+ }else if(type==='nearest'){
+  for(let i=0;i<4;i++)card(13+i*57,17,51,37,'A'+(i+1),i===3?'active':'');
+  card(13,89,51,37,'B1');card(70,89,51,37,'B2','next');
+  guide(209.5);arrow('M209.5 51C209.5 79 95.5 65 95.5 92');
+ }else{
+  card(14,18,76,34,'Меню');card(157,18,76,34,'A1','next');
+  card(14,83,76,34,'Экран');card(157,83,76,34,'B2','active');
+  arrow('M98 35H148');arrow('M98 100H148');
+  labels.push('<text class="rule-diagram-caption" x="123" y="87">Назад</text>');
+ }
+ return '<svg class="rule-sketch" viewBox="0 0 248 140" role="img" aria-label="'+E(title)+'"><defs><marker id="'+id+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--accent)"/></marker></defs>'+tiles.join('')+tracks.join('')+labels.join('')+'</svg>';
+}
 q('#rules').innerHTML=[
  ['vertical','В соседний ряд','Держим линию через центр стартовой карточки.'],
  ['horizontal','Внутри ряда','Идём к соседней карточке и переносим линию на её центр.'],
  ['nearest','Если на линии зазор','Берём ближайшую карточку соседнего ряда. Нет ряда — остаёмся на месте.'],
  ['back','Меню и возврат','Из меню — на первую карточку. Назад — на ту, с которой вошли.']
-].map(([key,title,note])=>infoCard(title,note,'<span class="rule-symbol rule-symbol--'+key+'" aria-hidden="true">'+ruleIcons[key]+'</span>')).join('');
+].map(([key,title,note])=>infoCard(title,note,'<span class="rule-symbol rule-symbol--'+key+'" aria-hidden="true">'+ruleIcons[key]+'</span>','',ruleSketch(key))).join('');
 
 const refs=[
  ['Samsung','Переходы по сетке','https://developer.samsung.com/smarttv/design/input-methods.html#2-directional-grid-type-items','samsung'],
