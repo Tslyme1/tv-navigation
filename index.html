@@ -291,12 +291,16 @@ function choose(cells,s,key){
  const to=pool.filter(c=>c.r===row).sort((a,b)=>gapTo(x,a)-gapTo(x,b)||Math.abs(center(a)-x)-Math.abs(center(b)-x)||a.x-b.x)[0];
  return {id:to.id,x,axis:'v'};
 }
-function routePath(a,b){
- const ax=center(a),bx=center(b),ay=mid(a)+15,by=mid(b)-15,lead=(by-ay)*0.57;
- return 'M'+ax+' '+ay+' C'+ax+' '+(ay+lead)+' '+bx+' '+(by-lead)+' '+bx+' '+by;
+function routeGeometry(a,b,unit){
+ const ax=center(a),bx=center(b),ay=mid(a)+15,tip=mid(b)-15;
+ const end=tip-4*unit, base=tip-9*unit, half=4.5*unit, lead=(end-ay)*.57;
+ return {
+  line:'M'+ax+' '+ay+' C'+ax+' '+(ay+lead)+' '+bx+' '+(end-lead)+' '+bx+' '+end,
+  head:'M'+bx+' '+tip+' L'+(bx-half)+' '+base+' H'+(bx+half)+' Z'
+ };
 }
 function diagram(cells,opts={}){
- const id='mark'+(++seq), marker=opts.markerSize??7;
+ const unit=opts.screenUnit??1;
  const preview=opts.preview, current=cells.find(c=>c.id===opts.active);
  const dest=preview&&cells.find(c=>c.id===preview);
  let cards='',labels='';
@@ -309,8 +313,10 @@ function diagram(cells,opts={}){
  let aids='<g pointer-events="none" aria-hidden="true">';
  if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="var(--tv-guide)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
  if(current&&dest){
-  aids+='<defs><marker id="'+id+'" markerWidth="'+marker+'" markerHeight="'+marker+'" refX="'+marker+'" refY="'+marker/2+'" viewBox="0 0 8 8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)"/></marker></defs>'+
-    '<path data-next-route="true" data-from="'+current.label+'" data-to="'+dest.label+'" d="'+routePath(current,dest)+'" stroke="var(--accent)" stroke-width="2.25" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke" marker-end="url(#'+id+')"/>';
+  const arrow=routeGeometry(current,dest,unit);
+  aids+='<g data-next-route-group>'+
+    '<path data-next-route="true" data-from="'+current.label+'" data-to="'+dest.label+'" d="'+arrow.line+'" stroke="var(--accent)" stroke-width="2.25" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/>'+
+    '<path data-arrowhead="true" d="'+arrow.head+'" fill="var(--accent)"/></g>';
  }
  return cards+aids+labels+'</g>';
 }
@@ -345,7 +351,7 @@ function refresh(){
  const priorFills=new Map([...art.querySelectorAll('[data-cell]')].map(g=>[g.dataset.cell,[...g.querySelectorAll('rect')].map(r=>getComputedStyle(r).fill)]));
  const predicted=choose(all,state,'ArrowDown');
  const suggested=all.find(c=>c.id===predicted?.id);
- art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,markerSize:10*600/Math.max(260,stage.getBoundingClientRect().width)});
+ art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,screenUnit:600/Math.max(240,stage.getBoundingClientRect().width)});
  stage.setAttribute('aria-label',suggested?'Ряды карточек. Стрелка вниз: '+current.label+' → '+suggested.label:'Ряды карточек. Ниже нет ряда.');
  const moved=previous&&previous!==current.id;
  if(moved&&!motion.matches){
@@ -356,7 +362,7 @@ function refresh(){
     if(fills[i]&&fills[i]!==fill)r.animate([{fill:fills[i]},{fill}],{duration:225,easing:'ease-in-out'});
    });
   }
-  art.querySelectorAll('[data-next-route]').forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:190,delay:35,easing:'ease-out',fill:'backwards'}));
+  art.querySelectorAll('[data-next-route-group]').forEach(p=>p.animate([{opacity:0},{opacity:1}],{duration:190,delay:35,easing:'ease-out',fill:'backwards'}));
  }
  paintFocus(current,!!moved||!!last?.to);paintedId=current.id;
  const active=stage.querySelector('[data-cell="'+current.id+'"]');
