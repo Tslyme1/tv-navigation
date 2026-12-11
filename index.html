@@ -312,6 +312,41 @@ main{--section-gap:clamp(28px,3.8vw,60px)}
 .step-button[aria-disabled=true],.step-button[aria-disabled=true]:hover{background:transparent;color:#6b6677}
 .row-action,.row-action:hover{background:transparent;color:#aaa5b7}
 .row-action:hover{color:#e5e0eb}
+
+#layout h2,#refs h2{font-size:clamp(18px,1.3vw,22px);font-weight:700;color:var(--muted);letter-spacing:-.02em}
+#rules .ref-head strong{font:700 clamp(20px,1.55vw,26px)/1.14 "Ivi Display","Ivi Sans",Arial,sans-serif;letter-spacing:-.025em}
+#rules .ref-head small{font-size:clamp(15px,1.15vw,18px);line-height:1.43;margin-top:8px}
+#bench .ref-head strong{font-size:clamp(18px,1.28vw,22px);line-height:1.18}
+#bench .ref-head small{font-size:clamp(14px,1.08vw,17px);line-height:1.35;margin-top:4px}
+#bench .ref-head{grid-template-columns:48px minmax(0,1fr);gap:10px}
+#bench .brand-icon{width:48px;height:48px}
+#bench .brand-icon svg{width:27px;height:27px}
+.guide-figure figcaption,.page-url,.page-tag{font-size:12px}
+.page-subtitle{font-size:15px}
+.page-info p{font-size:14px}
+.row-label,.row-action{font-size:16px}
+.cell-stepper{grid-template-columns:44px minmax(0,1fr) 44px}
+.step-button{width:100%;height:auto;aspect-ratio:1}
+.cell-stepper output{font-size:19px}
+.insights-label,.mini-overview p,.constructor-insights .anchor-note{font-size:14px}
+.constructor-insights .history-viewport .status{font-size:14px}
+.width-setting .picker-trigger{height:55px}
+.picker-copy .picker-name{font-size:12px}
+.picker-copy [id$="-label"],.picker-option{font-size:15px}
+@media(max-width:780px){
+ #bench .ref-head{grid-template-columns:40px minmax(0,1fr);gap:8px}
+ #bench .brand-icon{width:40px;height:40px}
+ #bench .brand-icon svg{width:23px;height:23px}
+}
+@media(max-width:560px){
+ #rules{grid-template-columns:1fr}
+ #bench{grid-template-columns:1fr}
+ .config-panel .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cell-stepper{grid-template-columns:38px minmax(0,1fr) 38px}
+}
+
+#rules .info-tile,#bench .info-tile{background:var(--paper)}
+#bench .info-tile:is(:hover,:focus-visible){background:#302d37}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -574,7 +609,7 @@ function infoCard(title,note,icon,url='',preview=''){
  if(!url)return '<li class="info-tile">'+head+'</li>';
  return '<a class="info-tile ref'+(preview?' ref-example':'')+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+head+preview+'</a>';
 }
-const ruleIcons={"vertical":"<svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M7.02246 0.265961C7.62403 -0.0886378 8.37597 -0.0886379 8.97754 0.265961L16 4.40659L15.0225 5.99936L8 1.85873L0.977539 5.99936L0 4.40659L7.02246 0.265961Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M16 1.59305L8.97754 5.73367C8.37588 6.08842 7.62412 6.08842 7.02246 5.73367L0 1.59305L0.977539 0.000274658L8 4.1409L15.0225 0.000274658L16 1.59305Z\" fill=\"currentColor\"/>\n</svg>","horizontal":"<svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M5 0.733398L1.54883 6L5 11.2666L3.67285 12L0.22168 6.7334C-0.073932 6.28216 -0.073932 5.71784 0.22168 5.2666L3.67285 0L5 0.733398Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.77832 5.2666C5.07393 5.71784 5.07393 6.28216 4.77832 6.7334L1.32715 12L0 11.2666L3.45117 6L0 0.733398L1.32715 0L4.77832 5.2666Z\" fill=\"currentColor\"/>\n</svg>","nearest":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M9 1C12.866 1 16 4.13401 16 8C16 9.85053 15.2821 11.5335 14.1094 12.7852L17.7812 17.375C18.1263 17.8063 18.0563 18.4362 17.625 18.7812C17.1937 19.1262 16.5638 19.0563 16.2188 18.625L12.5479 14.0352C11.5075 14.648 10.2948 15 9 15C5.13401 15 2 11.866 2 8C2 4.13401 5.13401 1 9 1ZM9 3C6.23858 3 4 5.23858 4 8C4 10.7614 6.23858 13 9 13C11.7614 13 14 10.7614 14 8C14 5.23858 11.7614 3 9 3Z\" fill=\"currentColor\"/>\n</svg>","back":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.87891 1.49316C5.26944 1.10272 5.90247 1.10266 6.29297 1.49316C6.68339 1.88367 6.68339 2.51672 6.29297 2.90723L3.41406 5.7998H14C17.3136 5.7998 19.9998 8.53353 20 12.2998C20 16.0663 17.3137 18.7998 14 18.7998H5C4.44772 18.7998 4 18.3521 4 17.7998C4.00021 17.2477 4.44785 16.7998 5 16.7998H14C16.2091 16.7998 18 14.811 18 12.2998C17.9998 9.78876 16.209 7.7998 14 7.7998H3.41406L6.29297 10.665C6.68327 11.0556 6.68342 11.6887 6.29297 12.0791C5.90251 12.4695 5.26942 12.4694 4.87891 12.0791L0.292969 7.49316C0.097745 7.29794 3.84355e-05 7.042 0 6.78613C0 6.53024 0.0977569 6.27435 0.292969 6.0791L4.87891 1.49316Z\" fill=\"currentColor\"/>\n</svg>"};
+const ruleIcons={"vertical":"<svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M7.02246 0.265961C7.62403 -0.0886378 8.37597 -0.0886379 8.97754 0.265961L16 4.40659L15.0225 5.99936L8 1.85873L0.977539 5.99936L0 4.40659L7.02246 0.265961Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M16 1.59305L8.97754 5.73367C8.37588 6.08842 7.62412 6.08842 7.02246 5.73367L0 1.59305L0.977539 0.000274658L8 4.1409L15.0225 0.000274658L16 1.59305Z\" fill=\"currentColor\"/>\n</svg>","horizontal":"<svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M5 0.733398L1.54883 6L5 11.2666L3.67285 12L0.22168 6.7334C-0.073932 6.28216 -0.073932 5.71784 0.22168 5.2666L3.67285 0L5 0.733398Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.77832 5.2666C5.07393 5.71784 5.07393 6.28216 4.77832 6.7334L1.32715 12L0 11.2666L3.45117 6L0 0.733398L1.32715 0L4.77832 5.2666Z\" fill=\"currentColor\"/>\n</svg>","nearest":"<svg viewBox=\"0 0 16 16\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M8 9.98943H3.79297L5.65698 8.12287C6.04798 7.73112 6.04798 7.09791 5.65698 6.70615C5.26598 6.3144 4.63404 6.3144 4.24304 6.70615L0 10.9563L4.24304 15.2064C4.43804 15.4018 4.69395 15.5 4.94995 15.5C5.20595 15.5 5.46198 15.4018 5.65698 15.2064C6.04798 14.8147 6.04798 14.1815 5.65698 13.7897L3.86304 11.9933H8C8.553 11.9933 9 11.5454 9 10.9914C9 10.4373 8.553 9.98943 8 9.98943ZM11.757 0.793814C11.366 0.402062 10.734 0.402062 10.343 0.793814C9.95202 1.18556 9.95202 1.81878 10.343 2.21053L12.108 3.9779H8C7.447 3.9779 7 4.42576 7 4.97982C7 5.53388 7.447 5.98174 8 5.98174H12.236L10.342 7.87936C9.95104 8.27112 9.95104 8.90433 10.342 9.29608C10.537 9.49146 10.793 9.58968 11.049 9.58968C11.3049 9.58968 11.561 9.49146 11.756 9.29608L15.999 5.04495L11.757 0.793814Z\" fill=\"currentColor\"/>\n</svg>","back":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.87891 1.49316C5.26944 1.10272 5.90247 1.10266 6.29297 1.49316C6.68339 1.88367 6.68339 2.51672 6.29297 2.90723L3.41406 5.7998H14C17.3136 5.7998 19.9998 8.53353 20 12.2998C20 16.0663 17.3137 18.7998 14 18.7998H5C4.44772 18.7998 4 18.3521 4 17.7998C4.00021 17.2477 4.44785 16.7998 5 16.7998H14C16.2091 16.7998 18 14.811 18 12.2998C17.9998 9.78876 16.209 7.7998 14 7.7998H3.41406L6.29297 10.665C6.68327 11.0556 6.68342 11.6887 6.29297 12.0791C5.90251 12.4695 5.26942 12.4694 4.87891 12.0791L0.292969 7.49316C0.097745 7.29794 3.84355e-05 7.042 0 6.78613C0 6.53024 0.0977569 6.27435 0.292969 6.0791L4.87891 1.49316Z\" fill=\"currentColor\"/>\n</svg>"};
 q('#rules').innerHTML=[
  ['vertical','В соседний ряд','Держим линию через центр стартовой карточки.'],
  ['horizontal','Внутри ряда','Идём к соседней карточке и переносим линию на её центр.'],
