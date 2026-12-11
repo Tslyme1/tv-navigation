@@ -286,6 +286,33 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 .pad{grid-template-rows:auto minmax(0,1fr)}
 @media(max-width:720px){.config-panel .controls{max-height:174px}.constructor-insights{grid-template-columns:minmax(0,1fr) minmax(95px,.55fr);align-items:end;gap:15px}.constructor-insights #miniMap{height:65px}}
 @media(max-width:470px){.pad{grid-template-rows:1fr}}
+
+main{--section-gap:clamp(28px,3.8vw,60px)}
+#lab,#layout{margin-bottom:var(--section-gap)}
+#layout,#refs{padding:0;background:transparent;border-radius:0}
+#refs{margin-bottom:var(--section-gap)}
+.rule-symbol{display:flex;align-items:center;gap:6px;min-height:32px;color:#e3dee9}
+.nebula-rule-icon{display:block;width:27px;height:27px;flex:none}
+.rule-symbol--vertical .nebula-rule-icon,.rule-symbol--horizontal .nebula-rule-icon{width:24px;height:24px}
+.info-tile.ref,.ref .guide-preview,.ref .page-url,.ref .guide-figure img{transition:background-color 170ms ease,filter 170ms ease}
+.info-tile.ref:is(:hover,:focus-visible){background:#302d37}
+.ref:is(:hover,:focus-visible) .guide-preview{background:#494550}
+.ref:is(:hover,:focus-visible) .page-url{background:#3d3945}
+.ref:is(:hover,:focus-visible) .guide-figure img{filter:brightness(1.09)}
+.constructor-insights{grid-template-columns:minmax(0,1fr);align-items:start;gap:18px}
+.constructor-insights .anchor-note{display:flex;width:100%;justify-content:space-between;font-size:12px}
+.constructor-insights .anchor-thumbnail{width:84px;height:20px}
+.constructor-insights .history-viewport{margin-top:5px}
+.constructor-insights .history-viewport .status{white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:1.45em;height:1.45em;max-height:1.45em}
+@media(max-width:720px){.constructor-insights{gap:15px}}
+@media(prefers-reduced-motion:reduce){.info-tile.ref,.ref .guide-preview,.ref .page-url,.ref .guide-figure img{transition:none}}
+
+.cell-stepper{background:transparent}
+.step-button,.step-button:focus-visible{background:transparent;color:#aaa5b7}
+.step-button:not([aria-disabled=true]):hover{background:#383440;color:#e5e0eb}
+.step-button[aria-disabled=true],.step-button[aria-disabled=true]:hover{background:transparent;color:#6b6677}
+.row-action,.row-action:hover{background:transparent;color:#aaa5b7}
+.row-action:hover{color:#e5e0eb}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -295,7 +322,7 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
   <path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="#FFFFFF" /></svg></header>
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
-<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="insights-route"><div class="insights-label">Маршрут</div><div class="board-meta"><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div><span class="anchor-note" id="anchorNote"><svg class="anchor-thumbnail" id="anchorMini" viewBox="0 0 110 26" aria-hidden="true"></svg><span>Пунктир от <strong id="anchorName"></strong></span></span></div></div><div class="mini-overview" aria-labelledby="miniMapTitle"><p id="miniMapTitle">Карта рядов</p><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div></div>
+<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><p id="miniMapTitle">Карта рядов</p><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="anchor-note" id="anchorNote"><span>Центр: <strong id="anchorName"></strong></span><svg class="anchor-thumbnail" id="anchorMini" viewBox="0 0 110 26" aria-hidden="true"></svg></div><div class="insights-route"><div class="insights-label">Маршрут</div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
 </aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -312,16 +339,16 @@ footer{padding-block:0 22px;color:var(--muted);font-size:13px}
 <script>
 'use strict';
 const q=(s)=>document.querySelector(s), glyph={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'};
-const rows=[q('#r0'),q('#r1'),q('#r2')], ROW_LIMIT=26, MIN_CELLS=1, MAX_CELLS=6, ROW_HEIGHT=113, CARD_HEIGHT=103, EDGE=3;
+const rows=[q('#r0'),q('#r1'),q('#r2')], ROW_LIMIT=26, MIN_CELLS=1, MAX_CELLS=6, ROW_HEIGHT=113, CARD_HEIGHT=103, EDGE=3, EDGE_X=0;
 let seq=0,all=[],state=null,last=null,history=[],repeat=null;
 const center=c=>c.x+c.w/2, mid=c=>c.y+c.h/2, end=c=>c.x+c.w;
 const E=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
 const heightFor=n=>(n-1)*ROW_HEIGHT+CARD_HEIGHT+2*EDGE;
 function layout(counts,mode='fill',hidden=false){
- const gaps=10,W=600-EDGE*2,largest=Math.max(4,...counts),equal=(W-(largest-1)*gaps)/largest;
+ const gaps=10,W=600-EDGE_X*2,largest=Math.max(4,...counts),equal=(W-(largest-1)*gaps)/largest;
  return counts.flatMap((n,r)=>{
   const weights=mode==='mix'?Array.from({length:n},(_,i)=>i===(r+1)%n?1.8:1):Array(n).fill(1);
-  let x=EDGE;const unit=(W-(n-1)*gaps)/weights.reduce((a,b)=>a+b,0);
+  let x=EDGE_X;const unit=(W-(n-1)*gaps)/weights.reduce((a,b)=>a+b,0);
   return weights.map((k,c)=>{
    const w=mode==='equal'?equal:unit*k;
    const cell={id:r+'-'+c,r,c,x,y:EDGE+r*ROW_HEIGHT,w,h:CARD_HEIGHT,label:String.fromCharCode(65+r)+(c+1),hidden:hidden&&r===1&&c===1};
@@ -380,7 +407,7 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let focusAnimation=0,paintedBox=null,paintedId=null;
 function paintFocus(card,animate=true){
  const frame=q('#focus-frame');
- const target=[card.x,card.y,card.w,card.h],keys=['x','y','width','height'];
+ const inset=1.5,target=[card.x+inset,card.y+inset,card.w-2*inset,card.h-2*inset],keys=['x','y','width','height'];
  const start=paintedBox??target;
  if(focusAnimation)cancelAnimationFrame(focusAnimation);
  function paint(box){
@@ -548,12 +575,13 @@ function infoCard(title,note,icon,url='',preview=''){
  if(!url)return '<li class="info-tile">'+head+'</li>';
  return '<a class="info-tile ref'+(preview?' ref-example':'')+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+head+preview+'</a>';
 }
+const ruleIcons={"vertical":"<svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M7.02246 0.265961C7.62403 -0.0886378 8.37597 -0.0886379 8.97754 0.265961L16 4.40659L15.0225 5.99936L8 1.85873L0.977539 5.99936L0 4.40659L7.02246 0.265961Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-3 -8 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M16 1.59305L8.97754 5.73367C8.37588 6.08842 7.62412 6.08842 7.02246 5.73367L0 1.59305L0.977539 0.000274658L8 4.1409L15.0225 0.000274658L16 1.59305Z\" fill=\"currentColor\"/>\n</svg>","horizontal":"<svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M5 0.733398L1.54883 6L5 11.2666L3.67285 12L0.22168 6.7334C-0.073932 6.28216 -0.073932 5.71784 0.22168 5.2666L3.67285 0L5 0.733398Z\" fill=\"currentColor\"/>\n</svg><svg viewBox=\"-8.5 -5 22 22\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.77832 5.2666C5.07393 5.71784 5.07393 6.28216 4.77832 6.7334L1.32715 12L0 11.2666L3.45117 6L0 0.733398L1.32715 0L4.77832 5.2666Z\" fill=\"currentColor\"/>\n</svg>","nearest":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M9 1C12.866 1 16 4.13401 16 8C16 9.85053 15.2821 11.5335 14.1094 12.7852L17.7812 17.375C18.1263 17.8063 18.0563 18.4362 17.625 18.7812C17.1937 19.1262 16.5638 19.0563 16.2188 18.625L12.5479 14.0352C11.5075 14.648 10.2948 15 9 15C5.13401 15 2 11.866 2 8C2 4.13401 5.13401 1 9 1ZM9 3C6.23858 3 4 5.23858 4 8C4 10.7614 6.23858 13 9 13C11.7614 13 14 10.7614 14 8C14 5.23858 11.7614 3 9 3Z\" fill=\"currentColor\"/>\n</svg>","back":"<svg viewBox=\"0 0 20 20\" class=\"nebula-rule-icon\" aria-hidden=\"true\" focusable=\"false\">\n<path d=\"M4.87891 1.49316C5.26944 1.10272 5.90247 1.10266 6.29297 1.49316C6.68339 1.88367 6.68339 2.51672 6.29297 2.90723L3.41406 5.7998H14C17.3136 5.7998 19.9998 8.53353 20 12.2998C20 16.0663 17.3137 18.7998 14 18.7998H5C4.44772 18.7998 4 18.3521 4 17.7998C4.00021 17.2477 4.44785 16.7998 5 16.7998H14C16.2091 16.7998 18 14.811 18 12.2998C17.9998 9.78876 16.209 7.7998 14 7.7998H3.41406L6.29297 10.665C6.68327 11.0556 6.68342 11.6887 6.29297 12.0791C5.90251 12.4695 5.26942 12.4694 4.87891 12.0791L0.292969 7.49316C0.097745 7.29794 3.84355e-05 7.042 0 6.78613C0 6.53024 0.0977569 6.27435 0.292969 6.0791L4.87891 1.49316Z\" fill=\"currentColor\"/>\n</svg>"};
 q('#rules').innerHTML=[
- ['↑ ↓','В соседний ряд','Держим линию через центр стартовой карточки.'],
- ['← →','Внутри ряда','Идём к соседней карточке и переносим линию на её центр.'],
- ['◫','Если на линии зазор','Берём ближайшую карточку соседнего ряда. Нет ряда — остаёмся на месте.'],
- ['↵','Меню и возврат','Из меню — на первую карточку. Назад — на ту, с которой вошли.']
-].map(([key,title,note])=>infoCard(title,note,'<span class="brand-icon rule-key" aria-hidden="true">'+key+'</span>')).join('');
+ ['vertical','В соседний ряд','Держим линию через центр стартовой карточки.'],
+ ['horizontal','Внутри ряда','Идём к соседней карточке и переносим линию на её центр.'],
+ ['nearest','Если на линии зазор','Берём ближайшую карточку соседнего ряда. Нет ряда — остаёмся на месте.'],
+ ['back','Меню и возврат','Из меню — на первую карточку. Назад — на ту, с которой вошли.']
+].map(([key,title,note])=>infoCard(title,note,'<span class="rule-symbol rule-symbol--'+key+'" aria-hidden="true">'+ruleIcons[key]+'</span>')).join('');
 
 const refs=[
  ['Samsung','Переходы по сетке','https://developer.samsung.com/smarttv/design/input-methods.html#2-directional-grid-type-items','samsung'],
