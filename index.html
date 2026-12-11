@@ -400,6 +400,33 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 .route-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
 .reset-route{border:0;background:transparent;color:var(--muted);padding:0 2px;cursor:pointer;font:inherit;font-size:13px}
 .reset-route:hover{color:var(--ink)}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.back-curve{fill:none;stroke:#a29dad;stroke-width:1.55;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.back-tip{fill:#a29dad}
+.back-route-label{font-family:"Ivi Sans",Arial,sans-serif;font-weight:600;fill:#cbc6d2;stroke:var(--paper);stroke-width:5;vector-effect:non-scaling-stroke;paint-order:stroke;text-anchor:middle;dominant-baseline:central;stroke-linejoin:round}
+
+.row-actions{flex-wrap:wrap}
+.add-tall{flex:1 0 100%;min-height:31px;padding-block:3px}
+.add-tall small:not(:empty){border-radius:8px;background:#302d37;padding:1px 5px}
+#tallDialog{width:min(calc(100% - 32px),440px);max-height:85vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid #3c3745;border-radius:20px;padding:22px}
+#tallDialog::backdrop{background:#09080bd9}
+.tall-form{display:grid;gap:14px}
+.tall-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tall-heading h2{font-size:23px}
+.tall-intro,.span-message{font-size:14px;color:var(--muted)}
+.tall-field{border:0;margin:0;padding:0;min-width:0}
+.tall-field legend{padding:0 0 5px;color:var(--muted);font-size:13px}
+.tall-options{display:flex;flex-wrap:wrap;gap:6px}
+.tall-options button,.tall-close,.tall-list button{border:0;background:#302d37;color:var(--ink);border-radius:9px;min-height:35px;padding:6px 12px;cursor:pointer}
+.tall-close,.tall-list button{font-size:20px;padding:0;width:35px}
+.tall-rows button{min-width:36px;padding:5px}
+.tall-options button[aria-pressed=true]{background:#573548;color:#ffe0eb}
+.tall-apply{background:#d8003a;border:0;border-radius:10px;color:white;min-height:39px;font-weight:650;cursor:pointer}
+.tall-apply:disabled{opacity:.45;cursor:default}
+.tall-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.tall-list:empty{display:none}
+.tall-list li{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -409,55 +436,84 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
   <path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="#FFFFFF" /></svg></header>
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
-<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Карта рядов</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
+<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button><button type="button" class="row-action add-tall" id="openTall"><span aria-hidden="true">+</span> Высокая карточка <small id="spanBadge"></small></button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Карта рядов</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
 </aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="ok" aria-hidden="true">OK</span>
 <button type="button" aria-label="Вправо" data-key="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <button type="button" aria-label="Вниз" data-key="ArrowDown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-</div><div class="remote-back"><button type="button" id="goBack" class="remote-reset" aria-label="Назад" aria-describedby="backHint" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></svg></button><p class="back-hint" id="backHint"><span>Назад</span><strong id="backDestination"></strong></p></div></div></div></div></div></section>
+</div><div class="remote-back"><button type="button" id="goBack" class="remote-reset" aria-label="Назад" aria-describedby="backHint" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></svg></button><span id="backHint" class="visually-hidden"></span></div></div></div></div></div></section>
 <section id="layout" aria-labelledby="rulesTitle"><h2 id="rulesTitle">Правила переходов</h2>
 
 <ol class="plain-rules" id="rules"></ol>
 
 </section>
 <section id="refs" aria-labelledby="refsTitle"><h2 id="refsTitle">Примеры и источники</h2><div class="bench" id="bench"></div></section></main>
+<dialog id="tallDialog" aria-labelledby="tallTitle">
+ <form method="dialog" class="tall-form">
+  <div class="tall-heading"><h2 id="tallTitle">Высокая карточка</h2><button class="tall-close" value="cancel" aria-label="Закрыть">×</button></div>
+  <p class="tall-intro">Занимает одно место в каждом из выбранных рядов.</p>
+  <fieldset class="tall-field"><legend>Высота</legend><div class="tall-options"><button type="button" data-span-size="2">2 ряда</button><button type="button" data-span-size="3">3 ряда</button></div></fieldset>
+  <fieldset class="tall-field"><legend>Сторона</legend><div class="tall-options"><button type="button" data-span-side="left">Слева</button><button type="button" data-span-side="right">Справа</button></div></fieldset>
+  <fieldset class="tall-field"><legend>Начальный ряд</legend><div id="spanRows" class="tall-options tall-rows"></div></fieldset>
+  <p id="spanMessage" class="span-message" aria-live="polite"></p>
+  <button type="button" id="applyTall" class="tall-apply">Добавить карточку</button>
+  <ul id="tallList" class="tall-list"></ul>
+ </form>
+</dialog>
 <script>
 'use strict';
 const q=(s)=>document.querySelector(s), glyph={ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'};
 const rows=[q('#r0'),q('#r1'),q('#r2')], ROW_LIMIT=26, MIN_CELLS=1, MAX_CELLS=6, ROW_HEIGHT=113, CARD_HEIGHT=103, EDGE=3, EDGE_X=0;
-let seq=0,all=[],state=null,last=null,history=[],undoStack=[],repeat=null;
+let seq=0,all=[],state=null,last=null,history=[],undoStack=[],repeat=null,tallCards=[],nextTallId=0;
 const center=c=>c.x+c.w/2, mid=c=>c.y+c.h/2, end=c=>c.x+c.w;
 const E=s=>String(s).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[k]);
 const heightFor=n=>(n-1)*ROW_HEIGHT+CARD_HEIGHT+2*EDGE;
-function layout(counts,mode='fill',hidden=false){
+const firstLabel=(r,c)=>String.fromCharCode(65+r)+(c+1);
+const bottomRow=c=>c.r+(c.span??1)-1;
+const slotsTaken=(row,spans=tallCards)=>spans.filter(x=>x.row<=row&&row<x.row+x.span);
+function layout(counts,mode='fill',hidden=false,spans=[]){
  const gaps=10,W=600-EDGE_X*2,largest=Math.max(4,...counts),equal=(W-(largest-1)*gaps)/largest;
  return counts.flatMap((n,r)=>{
-  const weights=mode==='mix'?Array.from({length:n},(_,i)=>i===(r+1)%n?1.8:1):Array(n).fill(1);
-  let x=EDGE_X;const unit=(W-(n-1)*gaps)/weights.reduce((a,b)=>a+b,0);
-  return weights.map((k,c)=>{
-   const w=mode==='equal'?equal:unit*k;
-   const cell={id:r+'-'+c,r,c,x,y:EDGE+r*ROW_HEIGHT,w,h:CARD_HEIGHT,label:String.fromCharCode(65+r)+(c+1),hidden:hidden&&r===1&&c===1};
+  const occupying=slotsTaken(r,spans),left=occupying.find(x=>x.side==='left'),right=occupying.find(x=>x.side==='right');
+  const openCount=n-occupying.length, first=left?1:0;
+  let x=EDGE_X+(left?equal+gaps:0);
+  const space=W-(left?equal+gaps:0)-(right?equal+gaps:0);
+  const weights=mode==='mix'?Array.from({length:openCount},(_,i)=>i===(r+1)%openCount?1.8:1):Array(openCount).fill(1);
+  const unit=openCount?(space-(openCount-1)*gaps)/weights.reduce((a,b)=>a+b,0):0;
+  function tallCell(item,c,x){
+   return {id:'tall-'+item.id,r,c,x,y:EDGE+r*ROW_HEIGHT,w:equal,h:CARD_HEIGHT+(item.span-1)*ROW_HEIGHT,span:item.span,label:firstLabel(r,c),hidden:false};
+  }
+  const cells=weights.map((k,i)=>{
+   const c=first+i,w=mode==='equal'?equal:unit*k;
+   const cell={id:r+'-'+c,r,c,x,y:EDGE+r*ROW_HEIGHT,w,h:CARD_HEIGHT,span:1,label:firstLabel(r,c),hidden:hidden&&r===1&&c===1};
    x+=w+gaps;return cell;
   });
+  if(left?.row===r)cells.unshift(tallCell(left,0,EDGE_X));
+  if(right?.row===r)cells.push(tallCell(right,n-1,EDGE_X+W-equal));
+  return cells;
  });
 }
+const configuredLayout=()=>layout(rows.map(r=>+r.value),q('#widthMode').value,false,tallCards);
+const startCard=()=>all.filter(c=>c.r===0).sort((a,b)=>b.x-a.x)[0];
 const gapTo=(x,c)=>Math.max(c.x-x,x-end(c),0);
 function choose(cells,s,key){
  const from=cells.find(c=>c.id===s.id), vert=key==='ArrowDown'||key==='ArrowUp', sign=(key==='ArrowDown'||key==='ArrowRight')?1:-1;
  if(!from||!glyph[key])return null;
- let pool=cells.filter(c=>!c.hidden);
+ let pool=cells.filter(c=>!c.hidden&&c.id!==from.id);
  if(!vert){
-  const to=pool.filter(c=>c.r===from.r&&(c.c-from.c)*sign>0).sort((a,b)=>(a.c-b.c)*sign)[0];
-  return to?{id:to.id,x:center(to),axis:'h',anchor:to.id}:null;
+  const lane=s.lane??from.r;
+  const to=pool.filter(c=>c.r<=lane&&bottomRow(c)>=lane&&(c.x-from.x)*sign>0).sort((a,b)=>(a.x-b.x)*sign)[0];
+  return to?{id:to.id,x:center(to),axis:'h',anchor:to.id,lane}:null;
  }
- pool=pool.filter(c=>(c.r-from.r)*sign>0);
+ pool=pool.filter(c=>sign>0?c.r>bottomRow(from):bottomRow(c)<from.r);
  if(!pool.length)return null;
- const row=pool.reduce((a,c)=>(c.r-a)*sign<0?c.r:a,pool[0].r);
+ const rank=c=>sign>0?c.r:-bottomRow(c);
+ const row=Math.min(...pool.map(rank));
  const x=s.axis==='v'?s.x:center(from);
- const to=pool.filter(c=>c.r===row).sort((a,b)=>gapTo(x,a)-gapTo(x,b)||Math.abs(center(a)-x)-Math.abs(center(b)-x)||a.x-b.x)[0];
- return {id:to.id,x,axis:'v',anchor:s.axis==='v'?(s.anchor??from.id):from.id};
+ const to=pool.filter(c=>rank(c)===row).sort((a,b)=>gapTo(x,a)-gapTo(x,b)||Math.abs(center(a)-x)-Math.abs(center(b)-x)||a.x-b.x)[0];
+ return {id:to.id,x,axis:'v',anchor:s.axis==='v'?(s.anchor??from.id):from.id,lane:sign>0?to.r:bottomRow(to)};
 }
 function routeGeometry(a,b,unit){
  const dir=b.r>a.r?1:-1;
@@ -468,10 +524,23 @@ function routeGeometry(a,b,unit){
   head:'M'+bx+' '+tip+' L'+(bx-half)+' '+base+' H'+(bx+half)+' Z'
  };
 }
+function backGeometry(a,b,unit,shared){
+ const local=shared?16*unit:0, sameBand=a.r<=bottomRow(b)&&b.r<=bottomRow(a);
+ if(sameBand){
+  const y=Math.min(mid(a),mid(b))-17*unit, dir=center(b)>center(a)?1:-1;
+  const x1=center(a)+17*unit*dir,tip=center(b)-14*unit*dir,base=tip-7*unit*dir;
+  return {line:'M'+x1+' '+(y+5*unit)+'Q'+x1+' '+y+' '+(x1+8*unit*dir)+' '+y+'H'+(tip-3*unit*dir),head:'M'+tip+' '+y+'L'+base+' '+(y-3.5*unit)+'V'+(y+3.5*unit)+'Z',lx:(x1+tip)/2,ly:y-10*unit};
+ }
+ const dir=b.r>a.r?1:-1, ax=center(a)+local,bx=center(b)+local, ay=mid(a)+17*dir,tip=mid(b)-16*dir;
+ const end=tip-3*unit*dir,base=tip-7*unit*dir,lead=(end-ay)*.57;
+ const lx=Math.max(42*unit,Math.min(600-42*unit,(ax+bx)/2+(shared?38:20)*unit));
+ return {line:'M'+ax+' '+ay+'C'+ax+' '+(ay+lead)+' '+bx+' '+(end-lead)+' '+bx+' '+end,head:'M'+bx+' '+tip+'L'+(bx-3.5*unit)+' '+base+'H'+(bx+3.5*unit)+'Z',lx,ly:(ay+end)/2+12*unit};
+}
 function diagram(cells,opts={}){
  const unit=opts.screenUnit??1;
  const preview=opts.preview, current=cells.find(c=>c.id===opts.active);
  const dest=preview&&cells.find(c=>c.id===preview);
+ const backTarget=opts.back&&cells.find(c=>c.id===opts.back);
  let cards='',labels='';
  for(const c of cells){
   const sel=c.id===opts.active, suggested=c.id===dest?.id;
@@ -480,7 +549,13 @@ function diagram(cells,opts={}){
   labels+='<text x="'+center(c)+'" y="'+mid(c)+'" class="stage-label" text-anchor="middle" dominant-baseline="central" fill="'+(sel?'var(--tv-focus-text)':suggested?'var(--tv-next-text)':'var(--tv-text-muted)')+'" stroke="'+fill+'">'+E(c.label)+'</text>';
  }
  let aids='<g pointer-events="none" aria-hidden="true">';
- if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(c=>c.r))+1)+'" fill="none" stroke="var(--tv-guide)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
+ if(typeof opts.axis==='number')aids+='<path data-center-guide="true" d="M'+opts.axis+' 0V'+heightFor(Math.max(...cells.map(bottomRow))+1)+'" fill="none" stroke="var(--tv-guide)" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>';
+ if(current&&backTarget){
+  const arrow=backGeometry(current,backTarget,unit,dest?.id===backTarget.id);
+  aids+='<g data-back-route="" data-to="'+backTarget.label+'">'+
+   '<path d="'+arrow.line+'" class="back-curve"/><path d="'+arrow.head+'" class="back-tip"/>'+
+   '<text x="'+arrow.lx+'" y="'+arrow.ly+'" class="back-route-label" style="font-size:'+13*unit+'px">Назад: '+E(backTarget.label)+'</text></g>';
+ }
  if(current&&dest){
   const arrow=routeGeometry(current,dest,unit);
   aids+='<g data-next-route-group>'+
@@ -516,6 +591,7 @@ function refresh(){
  stage.setAttribute('viewBox','0 0 600 '+heightFor(rows.length));
 
  const art=q('#stage-art'), previous=paintedId;
+ const previousStep=undoStack.at(-1), backTo=all.find(c=>c.id===previousStep?.state.id);
  const priorFills=new Map([...art.querySelectorAll('[data-cell]')].map(g=>[g.dataset.cell,[...g.querySelectorAll('rect')].map(r=>getComputedStyle(r).fill)]));
  const down=choose(all,state,'ArrowDown');
  const predicted=down??choose(all,state,'ArrowUp');
@@ -524,7 +600,7 @@ function refresh(){
  q('#anchorName').textContent=anchor.label;
  drawMiniatures(current,anchor);
  const suggested=all.find(c=>c.id===predicted?.id);
- art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,screenUnit:600/Math.max(240,stage.getBoundingClientRect().width)});
+ art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,back:backTo?.id,screenUnit:600/Math.max(240,stage.getBoundingClientRect().width)});
  stage.setAttribute('aria-label',suggested?'Ряды карточек. Стрелка '+direction+': '+current.label+' → '+suggested.label:'Ряды карточек. Нет соседнего ряда.');
  const moved=previous&&previous!==current.id;
  if(moved&&!motion.matches){
@@ -545,20 +621,18 @@ function refresh(){
   const maxScroll=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
   let target=null;
   if(current.r===0&&scroller.scrollTop>0)target=0;
-  else if(current.r===rows.length-1&&scroller.scrollTop<maxScroll)target=maxScroll;
+  else if(bottomRow(current)===rows.length-1&&scroller.scrollTop<maxScroll)target=maxScroll;
   else if(rect.bottom>viewport.bottom)target=scroller.scrollTop+rect.bottom-viewport.bottom+3;
   else if(rect.top<viewport.top)target=scroller.scrollTop-(viewport.top-rect.top+3);
   if(target!==null)scroller.scrollTo({top:target,behavior:motion.matches||!moved?'instant':'smooth'});
  }
  const route=q('#status');route.textContent=history.join('  ');
  route.scrollLeft=route.scrollWidth;
- const previousStep=undoStack.at(-1), backTo=all.find(c=>c.id===previousStep?.state.id);
- const backButton=q('#goBack'), backLabel=q('#backDestination');
+ const backButton=q('#goBack');
  backButton.setAttribute('aria-disabled',String(!backTo));
  backButton.title=backTo?'Вернуть предыдущий фокус: '+backTo.label:'Нет предыдущего шага';
- backLabel.textContent=backTo?' → '+backTo.label:'';
- q('#backHint').dataset.available=String(!!backTo);
- const start=all[rows[0].value-1];
+ q('#backHint').textContent=backTo?'Предыдущая карточка: '+backTo.label:'Нет предыдущего шага';
+ const start=startCard();
  q('#reset').title='Сбросить маршрут: '+start.label;
  q('#reset').setAttribute('aria-label','Сначала: '+start.label);
  updateHistoryHint();
@@ -567,9 +641,9 @@ function refresh(){
  document.querySelectorAll('[data-key]').forEach(x=>x.dataset.on=String(x.dataset.key===last?.key));
 }
 function reset(){
- stopDemo();const counts=rows.map(r=>+r.value);
- all=layout(counts,q('#widthMode').value);
- const c=all[counts[0]-1];state={id:c.id,x:center(c),axis:'',anchor:c.id};last=null;history=[c.label];undoStack=[];
+ stopDemo();
+ all=configuredLayout();
+ const c=startCard();state={id:c.id,x:center(c),axis:'',anchor:c.id,lane:c.r};last=null;history=[c.label];undoStack=[];
  refresh();
 }
 function step(key,fromDemo=false){
@@ -586,7 +660,7 @@ function goBack(){
  stopDemo();state=previous.state;last=null;history.length=previous.length;refresh();
 }
 function pickCell(id){const c=all.find(c=>c.id===id&&!c.hidden);if(!c)return;
- stopDemo();state={id:c.id,x:center(c),axis:'',anchor:c.id};history=[c.label];last=null;undoStack=[];refresh();
+ stopDemo();state={id:c.id,x:center(c),axis:'',anchor:c.id,lane:c.r};history=[c.label];last=null;undoStack=[];refresh();
 }
 q('#widthMode').addEventListener('change',reset);
 document.querySelectorAll('.pad [data-key]').forEach(el=>el.addEventListener('click',()=>step(el.dataset.key)));
@@ -605,7 +679,7 @@ function drawMiniatures(current,anchor){
  map.setAttribute('viewBox','0 0 160 '+miniMapHeight);
  map.setAttribute('aria-label','Все ряды. В фокусе '+current.label+'. Пунктир от '+anchor.label+'.');
  map.innerHTML='<rect class="map-surface" x="0" y="0" width="160" height="'+miniMapHeight+'" rx="6"/>'+
-  all.map(c=>'<rect x="'+(5+c.x*unit)+'" y="'+(5+c.r*pitch)+'" width="'+(c.w*unit)+'" height="'+Math.max(3,pitch-2)+'" rx="2" class="'+(c.id===current.id?'mini-focus':c.id===anchor.id?'mini-origin':'mini-cell')+'" data-map-cell="'+c.label+'"/>').join('')+
+  all.map(c=>'<rect x="'+(5+c.x*unit)+'" y="'+(5+c.r*pitch)+'" width="'+(c.w*unit)+'" height="'+Math.max(3,pitch*(c.span??1)-2)+'" rx="2" class="'+(c.id===current.id?'mini-focus':c.id===anchor.id?'mini-origin':'mini-cell')+'" data-map-cell="'+c.label+'"/>').join('')+
   '<path d="M'+(5+center(anchor)*unit)+' 2V'+(miniMapHeight-2)+'" class="mini-guide"/>'+
   '<rect id="mapWindow" x="2" width="156" rx="4" class="map-window"/>';
 }
@@ -638,7 +712,9 @@ function sizeConstructorControls(){
   const e=panel.querySelector(sel);
   return sum+e.getBoundingClientRect().height+(sel==='.constructor-insights'?0:asPx(getComputedStyle(e).marginTop))+asPx(getComputedStyle(e).marginBottom);
  },0);
- panel.style.setProperty('--control-limit',Math.max(145,preferredHeight-fixed-2)+'px');
+ const firstThree=[...panel.querySelectorAll('.row-count')].slice(0,3);
+ const starterRows=firstThree.length===3&&innerWidth>=1200?firstThree[2].getBoundingClientRect().bottom-firstThree[0].getBoundingClientRect().top+6:145;
+ panel.style.setProperty('--control-limit',Math.max(starterRows,preferredHeight-fixed-2)+'px');
 }
 const sizeStageLabels=()=>{
  const stage=q('#stage'),title=q('.board h1'),width=stage.getBoundingClientRect().width;
@@ -676,7 +752,7 @@ function infoCard(title,note,icon,url='',preview=''){
 function ruleSketch(type){
  const title={
   vertical:'Из A2 вниз в B2 по линии центра',
-  horizontal:'После шага вправо из A1 в A2 линия центра переносится на A2',
+  horizontal:'Один шаг вправо: из A1 в соседнюю карточку A2',
   nearest:'Под A4 нет карточки, поэтому фокус идёт на B2',
   back:'Из меню в A1. Из открытого экрана назад в B2.'
  }[type];
@@ -693,16 +769,16 @@ function ruleSketch(type){
   guide(124);arrow('M124 36V55');arrow('M124 80V99');
  }else if(type==='horizontal'){
   card(13,49,58,40,'A1','origin');card(95,49,58,40,'A2','active');card(177,49,58,40,'A3');
-  guide(42,true);guide(124);arrow('M74 69H92');
+  arrow('M74 69H92');
  }else if(type==='nearest'){
   for(let i=0;i<4;i++)card(13+i*57,17,51,37,'A'+(i+1),i===3?'active':'');
   card(13,89,51,37,'B1');card(70,89,51,37,'B2','next');
   guide(209.5);arrow('M209.5 51C209.5 79 95.5 65 95.5 92');
  }else{
-  card(14,18,76,34,'Меню');card(157,18,76,34,'A1','next');
-  card(14,83,76,34,'Экран');card(157,83,76,34,'B2','active');
-  arrow('M98 35H148');arrow('M98 100H148');
-  labels.push('<text class="rule-diagram-caption" x="123" y="87">Назад</text>');
+  card(6,25,61,34,'Меню');card(115,17,37,48,'A1','next');card(158,17,37,48,'A2');card(201,17,37,48,'A3');
+  card(6,88,61,34,'Экран');card(115,80,37,48,'B1');card(158,80,37,48,'B2','active');card(201,80,37,48,'B3');
+  arrow('M72 42H111');arrow('M72 105H101Q111 105 111 135H176V129');
+  labels.push('<text class="rule-diagram-caption" x="89" y="32">Вход</text>','<text class="rule-diagram-caption" x="90" y="93">Назад</text>');
  }
  return '<svg class="rule-sketch" viewBox="0 0 248 140" role="img" aria-label="'+E(title)+'"><defs><marker id="'+id+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4 0 8Z" fill="var(--accent)"/></marker></defs>'+tiles.join('')+tracks.join('')+labels.join('')+'</svg>';
 }
@@ -800,6 +876,9 @@ document.addEventListener('pointerdown',e=>{if(opened&&!opened.wrap.contains(e.t
 window.addEventListener('scroll',()=>opened?.reposition(),{capture:true,passive:true});
 window.addEventListener('resize',()=>opened?.reposition());
 installPickers([q('#widthMode')]);
+const rowStepSync=new Map();
+const minimumFor=row=>Math.max(MIN_CELLS,slotsTaken(row).length);
+function syncSteppers(){for(const sync of rowStepSync.values())sync();}
 function makeStepper(field,index){
  const label='Ряд '+(index+1);
  const wrap=document.createElement('div');wrap.className='row-count';wrap.dataset.rowCount='';
@@ -811,23 +890,24 @@ function makeStepper(field,index){
  const [minus,plus]=wrap.querySelectorAll('button'),value=wrap.querySelector('output');
  const sync=()=>{
   const n=+field.value;value.textContent=String(n);
-  minus.setAttribute('aria-disabled',String(n<=MIN_CELLS));plus.setAttribute('aria-disabled',String(n>=MAX_CELLS));
+  minus.setAttribute('aria-disabled',String(n<=minimumFor(index)));plus.setAttribute('aria-disabled',String(n>=MAX_CELLS));
  };
  function change(by){
-  const next=+field.value+by;if(next<MIN_CELLS||next>MAX_CELLS)return;
+  const next=+field.value+by;if(next<minimumFor(index)||next>MAX_CELLS)return;
   field.value=String(next);sync();applyRowCount();
  }
  minus.addEventListener('click',()=>change(-1));plus.addEventListener('click',()=>change(1));
  wrap.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();change(e.key==='ArrowRight'?1:-1);}
  });
- field.replaceWith(wrap);wrap.append(field);sync();return wrap;
+ field.replaceWith(wrap);wrap.append(field);rowStepSync.set(field,sync);sync();return wrap;
 }
 function applyRowCount(){
  const before=all.find(c=>c.id===state.id);
- all=layout(rows.map(r=>+r.value),q('#widthMode').value);
- const current=all.find(c=>c.id===state.id)||all.filter(c=>c.r===before.r).at(-1);
- state={id:current.id,x:center(current),axis:'',anchor:current.id};last=null;history=[current.label];undoStack=[];refresh();
+ all=configuredLayout();
+ const lane=state.lane??before.r;
+ const current=all.find(c=>c.id===state.id)||all.filter(c=>c.r<=lane&&bottomRow(c)>=lane).sort((a,b)=>Math.abs(center(a)-center(before))-Math.abs(center(b)-center(before)))[0]||startCard();
+ state={id:current.id,x:center(current),axis:'',anchor:current.id,lane:current.r};last=null;history=[current.label];undoStack=[];refresh();
 }
 rows.forEach(makeStepper);
 function updateRowButtons(){
@@ -835,13 +915,13 @@ function updateRowButtons(){
  q('#removeRow').hidden=rows.length===3;
 }
 function rebuildRows(){
- all=layout(rows.map(r=>+r.value),q('#widthMode').value);
+ all=configuredLayout();
  const current=all.find(c=>c.id===state.id);
  if(!current){reset();}
  else{
   if(last?.from&&!all.some(c=>c.id===last.from))last=null;
   if(!all.some(c=>c.id===state.anchor)||undoStack.some(({state:s})=>!all.some(c=>c.id===s.id)||!all.some(c=>c.id===s.anchor))){
-   state={id:current.id,x:center(current),axis:'',anchor:current.id};last=null;history=[current.label];undoStack=[];
+   state={id:current.id,x:center(current),axis:'',anchor:current.id,lane:current.r};last=null;history=[current.label];undoStack=[];
   }
   refresh();
  }
@@ -856,8 +936,51 @@ q('#addRow').addEventListener('click',()=>{
 });
 q('#removeRow').addEventListener('click',()=>{
  if(rows.length===3)return;
- const row=rows.pop();row.parentElement.remove();rebuildRows();
+ const row=rows.pop();rowStepSync.delete(row);row.parentElement.remove();tallCards=tallCards.filter(item=>item.row+item.span<=rows.length);syncSteppers();rebuildRows();updateSpanBadge();
  if(q('#removeRow').hidden)q('#addRow').focus({preventScroll:true});
 });
+
+let tallDraft={row:0,span:2,side:'right'};
+function validTall(row,span,side){
+ if(row<0||row+span>rows.length)return false;
+ return Array.from({length:span},(_,i)=>row+i).every(r=>{
+  const booked=slotsTaken(r);
+  return booked.length<+rows[r].value&&!booked.some(x=>x.side===side);
+ });
+}
+function updateSpanBadge(){q('#spanBadge').textContent=tallCards.length?String(tallCards.length):'';}
+function renderTallDialog(){
+ document.querySelectorAll('[data-span-size]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.spanSize===tallDraft.span)));
+ document.querySelectorAll('[data-span-side]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.spanSide===tallDraft.side)));
+ const currentRow=Math.min(tallDraft.row,rows.length-tallDraft.span);tallDraft.row=currentRow;
+ q('#spanRows').innerHTML=rows.slice(0,rows.length-tallDraft.span+1).map((_,r)=>'<button type="button" data-span-row="'+r+'" aria-pressed="'+(r===currentRow)+'">'+(r+1)+'</button>').join('');
+ const ok=validTall(currentRow,tallDraft.span,tallDraft.side);
+ q('#applyTall').disabled=!ok;
+ q('#spanMessage').textContent=ok?'Ряды '+(currentRow+1)+'–'+(currentRow+tallDraft.span)+', '+(tallDraft.side==='left'?'слева.':'справа.'):'Здесь уже занято. Выбери другой ряд или сторону.';
+ q('#tallList').innerHTML=tallCards.map(x=>'<li><span>Ряды '+(x.row+1)+'–'+(x.row+x.span)+' · '+(x.side==='left'?'слева':'справа')+'</span><button type="button" data-remove-span="'+x.id+'" aria-label="Убрать высокую карточку, ряды '+(x.row+1)+'–'+(x.row+x.span)+'">×</button></li>').join('');
+}
+q('#openTall').addEventListener('click',()=>{
+ const cell=all.find(c=>c.id===state.id);
+ tallDraft={row:Math.min(state.lane??cell.r,rows.length-2),span:2,side:center(cell)<300?'left':'right'};
+ renderTallDialog();q('#tallDialog').showModal();q('#spanRows [aria-pressed=true]')?.focus();
+});
+q('#tallDialog').addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.dataset.spanSize)tallDraft.span=+button.dataset.spanSize;
+ else if(button.dataset.spanSide)tallDraft.side=button.dataset.spanSide;
+ else if(button.dataset.spanRow!==undefined)tallDraft.row=+button.dataset.spanRow;
+ else if(button.dataset.removeSpan){tallCards=tallCards.filter(x=>x.id!==+button.dataset.removeSpan);syncSteppers();updateSpanBadge();applyRowCount();}
+ else return;
+ renderTallDialog();
+ if(button.dataset.spanRow!==undefined)q('#spanRows [aria-pressed=true]')?.focus();
+ if(button.dataset.removeSpan)q('#spanRows [aria-pressed=true]')?.focus();
+});
+q('#applyTall').addEventListener('click',()=>{
+ if(!validTall(tallDraft.row,tallDraft.span,tallDraft.side))return;
+ tallCards.push({...tallDraft,id:++nextTallId});
+ syncSteppers();updateSpanBadge();applyRowCount();q('#tallDialog').close();
+});
+
 reset();
 </script></body></html>
