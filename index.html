@@ -402,6 +402,13 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 .reset-route:hover{color:var(--ink)}
 
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.board-heading{flex-wrap:wrap}
+.board-title{margin-inline-end:auto}
+.back-toggle{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.back-toggle input{appearance:none;display:grid;place-items:center;flex:none;width:18px;height:18px;margin:0;border-radius:5px;border:1px solid #675c70;background:#302d37;color:white;cursor:pointer}
+.back-toggle input:checked{background:#e0003c;border-color:#e0003c}
+.back-toggle input:checked::after{content:"";width:8px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.back-toggle input:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .back-curve{fill:none;stroke:#a29dad;stroke-width:1.55;vector-effect:non-scaling-stroke;stroke-linecap:round}
 .back-tip{fill:#a29dad}
 .back-badge circle{fill:#494550}.back-badge path{fill:none;stroke:#e0dce5;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
@@ -409,24 +416,31 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 .row-actions{flex-wrap:wrap}
 .add-tall{flex:1 0 100%;min-height:31px;padding-block:3px}
 .add-tall small:not(:empty){border-radius:8px;background:#302d37;padding:1px 5px}
-#tallDialog{width:min(calc(100% - 32px),440px);max-height:85vh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid #3c3745;border-radius:20px;padding:22px}
-#tallDialog::backdrop{background:#09080bd9}
+#tallDialog{width:min(calc(100% - 28px),620px);max-height:90dvh;overflow:auto;background:var(--paper);color:var(--ink);border:1px solid #3c3745;border-radius:22px;padding:clamp(16px,4vw,25px)}
+#tallDialog::backdrop{background:#09080bc7}
 .tall-form{display:grid;gap:14px}
-.tall-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tall-heading h2{font-size:23px}
-.tall-intro,.span-message{font-size:14px;color:var(--muted)}
-.tall-field{border:0;margin:0;padding:0;min-width:0}
-.tall-field legend{padding:0 0 5px;color:var(--muted);font-size:13px}
-.tall-options{display:flex;flex-wrap:wrap;gap:6px}
-.tall-options button,.tall-close,.tall-list button{border:0;background:#302d37;color:var(--ink);border-radius:9px;min-height:35px;padding:6px 12px;cursor:pointer}
-.tall-close,.tall-list button{font-size:20px;padding:0;width:35px}
-.tall-rows button{min-width:36px;padding:5px}
-.tall-options button[aria-pressed=true]{background:#573548;color:#ffe0eb}
-.tall-apply{background:#d8003a;border:0;border-radius:10px;color:white;min-height:39px;font-weight:650;cursor:pointer}
+.tall-heading,.matrix-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tall-heading h2{font-size:23px;margin:0}
+.tall-intro,.span-message{font-size:14px;color:var(--muted);margin:0}
+.tall-close{border:0;background:#302d37;color:var(--ink);border-radius:9px;width:36px;height:36px;flex:none;font-size:20px;cursor:pointer}
+.matrix-scroll{overflow:auto;max-height:min(47dvh,410px);border-radius:11px;background:#141218}
+.matrix-board{--pitch:54px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:var(--pitch);position:relative;isolation:isolate;touch-action:pan-y;user-select:none;overflow:hidden}
+.matrix-preview{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.matrix-cell{padding:0;border:0;border-inline-end:1px dashed #ffffff31;border-block-end:1px dashed #ffffff31;background:none;color:var(--ink);min-width:0;cursor:crosshair}
+.matrix-cell:nth-of-type(6n){border-inline-end:0}
+.matrix-cell:focus-visible{outline:2px solid white;outline-offset:-3px;z-index:3}
+.matrix-cell:hover{background:#ffffff0b}
+.matrix-cell[data-filled]{cursor:not-allowed}
+.matrix-select{position:absolute;pointer-events:none;z-index:2;border:2px solid #ff6489;background:#ff648946;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:650}
+.matrix-select[data-invalid]{border-color:#b0a7ba;background:#b0a7ba32}
+.matrix-select[hidden]{display:none}
+.matrix-select span{background:#562c3e;border-radius:6px;padding:2px 6px;line-height:1.2}
+.matrix-select[data-invalid] span{background:#423b4b}
+.matrix-remove{position:absolute;z-index:3;transform:translateX(-100%);margin:4px -4px 0 0;width:25px;height:25px;border:0;border-radius:6px;color:#eee;background:#4b3b4e;cursor:pointer;line-height:1;font-size:17px}
+.tall-apply{background:#d8003a;border:0;border-radius:10px;color:white;min-height:40px;padding:0 15px;font-weight:650;cursor:pointer;flex:none}
 .tall-apply:disabled{opacity:.45;cursor:default}
-.tall-list{list-style:none;padding:0;margin:0;display:grid;gap:5px}
-.tall-list:empty{display:none}
-.tall-list li{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+@media(max-width:460px){.matrix-board{--pitch:46px}.matrix-footer{align-items:flex-start;flex-direction:column}.tall-apply{width:100%}}
+
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -436,8 +450,8 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
   <path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="#FFFFFF" /></svg></header>
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
-<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button><button type="button" class="row-action add-tall" id="openTall"><span aria-hidden="true">+</span> Высокая карточка <small id="spanBadge"></small></button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Карта рядов</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
-</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1></div><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option><option value="mix">Разная ширина в ряду</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/><g id="stage-back" aria-hidden="true" pointer-events="none"></g></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
+<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="row-actions"><button type="button" class="row-action" id="addRow"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" class="row-action remove-row" id="removeRow" aria-label="Убрать последний ряд" title="Убрать последний ряд" hidden>−</button><button type="button" class="row-action add-tall" id="openTall"><span aria-hidden="true">+</span> Нарисовать карточку <small id="spanBadge"></small></button></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Карта рядов</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
+</aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1></div><label class="back-toggle"><input type="checkbox" id="showBack" checked><span>Показывать путь назад</span></label><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/><g id="stage-back" aria-hidden="true" pointer-events="none"></g></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
 <span class="ok" aria-hidden="true">OK</span>
@@ -452,14 +466,10 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 <section id="refs" aria-labelledby="refsTitle"><h2 id="refsTitle">Примеры и источники</h2><div class="bench" id="bench"></div></section></main>
 <dialog id="tallDialog" aria-labelledby="tallTitle">
  <form method="dialog" class="tall-form">
-  <div class="tall-heading"><h2 id="tallTitle">Высокая карточка</h2><button class="tall-close" value="cancel" aria-label="Закрыть">×</button></div>
-  <p class="tall-intro">Занимает одно место в каждом из выбранных рядов.</p>
-  <fieldset class="tall-field"><legend>Высота</legend><div class="tall-options"><button type="button" data-span-size="2">2 ряда</button><button type="button" data-span-size="3">3 ряда</button></div></fieldset>
-  <fieldset class="tall-field"><legend>Сторона</legend><div class="tall-options"><button type="button" data-span-side="left">Слева</button><button type="button" data-span-side="right">Справа</button></div></fieldset>
-  <fieldset class="tall-field"><legend>Начальный ряд</legend><div id="spanRows" class="tall-options tall-rows"></div></fieldset>
-  <p id="spanMessage" class="span-message" aria-live="polite"></p>
-  <button type="button" id="applyTall" class="tall-apply">Добавить карточку</button>
-  <ul id="tallList" class="tall-list"></ul>
+  <div class="tall-heading"><h2 id="tallTitle">Нарисовать карточку</h2><button class="tall-close" value="cancel" aria-label="Закрыть">×</button></div>
+  <p class="tall-intro" id="matrixIntro">Протяни по клеткам или выбери два угла. Серым показана текущая раскладка.</p>
+  <div class="matrix-scroll"><div class="matrix-board" id="tallMatrix" role="group" aria-describedby="matrixIntro" aria-label="Сетка карточек"></div></div>
+  <div class="matrix-footer"><p id="spanMessage" class="span-message" aria-live="polite"></p><button type="button" id="applyTall" class="tall-apply" disabled>Добавить карточку</button></div>
  </form>
 </dialog>
 <script>
@@ -473,25 +483,41 @@ const heightFor=n=>(n-1)*ROW_HEIGHT+CARD_HEIGHT+2*EDGE;
 const firstLabel=(r,c)=>String.fromCharCode(65+r)+(c+1);
 const bottomRow=c=>c.r+(c.span??1)-1;
 const slotsTaken=(row,spans=tallCards)=>spans.filter(x=>x.row<=row&&row<x.row+x.span);
+const GRID_COLUMNS=6, GRID_WIDTH=600, GRID_STEP=GRID_WIDTH/GRID_COLUMNS;
+function rowZones(items){
+ const blocks=[...items].sort((a,b)=>a.a-b.a),free=[];
+ let x=0;
+ for(const block of blocks){if(block.a>x)free.push({a:x,b:block.a,n:1});x=block.b;}
+ if(x<GRID_COLUMNS)free.push({a:x,b:GRID_COLUMNS,n:1});
+ return {blocks,free};
+}
+function rowLimits(items){
+ const {blocks,free}=rowZones(items);
+ return [Math.max(MIN_CELLS,blocks.length+free.length),free.length?MAX_CELLS:blocks.length];
+}
 function layout(counts,mode='fill',hidden=false,spans=[]){
- const gaps=10,W=600-EDGE_X*2,largest=Math.max(4,...counts),equal=(W-(largest-1)*gaps)/largest;
+ const gap=10,equal=(GRID_WIDTH-(Math.max(4,...counts)-1)*gap)/Math.max(4,...counts);
  return counts.flatMap((n,r)=>{
-  const occupying=slotsTaken(r,spans),left=occupying.find(x=>x.side==='left'),right=occupying.find(x=>x.side==='right');
-  const openCount=n-occupying.length, first=left?1:0;
-  let x=EDGE_X+(left?equal+gaps:0);
-  const space=W-(left?equal+gaps:0)-(right?equal+gaps:0);
-  const weights=mode==='mix'?Array.from({length:openCount},(_,i)=>i===(r+1)%openCount?1.8:1):Array(openCount).fill(1);
-  const unit=openCount?(space-(openCount-1)*gaps)/weights.reduce((a,b)=>a+b,0):0;
-  function tallCell(item,c,x){
-   return {id:'tall-'+item.id,r,c,x,y:EDGE+r*ROW_HEIGHT,w:equal,h:CARD_HEIGHT+(item.span-1)*ROW_HEIGHT,span:item.span,label:firstLabel(r,c),hidden:false};
+  const {blocks,free}=rowZones(slotsTaken(r,spans));
+  let extra=Math.max(0,n-blocks.length-free.length);
+  while(extra--&&free.length) [...free].sort((a,b)=>(b.b-b.a)/b.n-(a.b-a.a)/a.n||a.a-b.a)[0].n++;
+  const zones=[...blocks,...free].sort((a,b)=>a.a-b.a),cells=[];
+  let c=0;
+  for(const z of zones){
+   const left=z.a*GRID_STEP+(z.a?gap/2:0),right=z.b*GRID_STEP-(z.b<GRID_COLUMNS?gap/2:0);
+   if(z.id){
+    if(z.row===r)cells.push({id:'tall-'+z.id,r,c,x:left,y:EDGE+r*ROW_HEIGHT,w:right-left,h:CARD_HEIGHT+(z.span-1)*ROW_HEIGHT,span:z.span,label:firstLabel(r,c),hidden:false});
+    c++;continue;
+   }
+   const weights=Array.from({length:z.n},(_,i)=>1);
+   const usable=right-left-(z.n-1)*gap,unit=usable/weights.reduce((a,b)=>a+b,0);
+   let x=left;
+   for(const weight of weights){
+    const w=mode==='equal'?Math.min(equal,unit):unit*weight;
+    cells.push({id:r+'-'+c,r,c,x,y:EDGE+r*ROW_HEIGHT,w,h:CARD_HEIGHT,span:1,label:firstLabel(r,c),hidden:hidden&&r===1&&c===1});
+    c++;x+=w+gap;
+   }
   }
-  const cells=weights.map((k,i)=>{
-   const c=first+i,w=mode==='equal'?equal:unit*k;
-   const cell={id:r+'-'+c,r,c,x,y:EDGE+r*ROW_HEIGHT,w,h:CARD_HEIGHT,span:1,label:firstLabel(r,c),hidden:hidden&&r===1&&c===1};
-   x+=w+gaps;return cell;
-  });
-  if(left?.row===r)cells.unshift(tallCell(left,0,EDGE_X));
-  if(right?.row===r)cells.push(tallCell(right,n-1,EDGE_X+W-equal));
   return cells;
  });
 }
@@ -521,28 +547,43 @@ function routeGeometry(a,b,unit){
  const end=tip-4*unit*dir, base=tip-9*unit*dir, half=4.5*unit, lead=(end-ay)*.57;
  return {
   line:'M'+ax+' '+ay+' C'+ax+' '+(ay+lead)+' '+bx+' '+(end-lead)+' '+bx+' '+end,
-  head:'M'+bx+' '+tip+' L'+(bx-half)+' '+base+' H'+(bx+half)+' Z'
+  head:'M'+bx+' '+tip+' L'+(bx-half)+' '+base+' H'+(bx+half)+' Z',badgeX:(ax+bx)/2,badgeY:(ay+end)/2
  };
 }
-function backGeometry(a,b,unit,shared){
- const local=shared?16*unit:0, sameBand=a.r<=bottomRow(b)&&b.r<=bottomRow(a);
+function backGeometry(a,b,unit){
+ const sameBand=a.r<=bottomRow(b)&&b.r<=bottomRow(a);
  if(sameBand){
-  const y=Math.min(mid(a),mid(b))-17*unit, dir=center(b)>center(a)?1:-1;
-  const x1=center(a)+17*unit*dir,tip=center(b)-14*unit*dir,base=tip-7*unit*dir;
-  return {line:'M'+x1+' '+(y+5*unit)+'Q'+x1+' '+y+' '+(x1+8*unit*dir)+' '+y+'H'+(tip-3*unit*dir),head:'M'+tip+' '+y+'L'+base+' '+(y-3.5*unit)+'V'+(y+3.5*unit)+'Z',badgeX:(x1+tip)/2,badgeY:y};
+  const dir=center(b)>center(a)?1:-1;
+  const x1=center(a)+Math.min(a.w*.18,18*unit)*dir,tip=center(b)-Math.min(b.w*.16,15*unit)*dir;
+  const y=Math.min(mid(a),mid(b))-8*unit;
+  const lift=Math.min(34*unit,Math.max(14*unit,Math.abs(tip-x1)*.25));
+  const dist=tip-x1,p1=x1+dist*.25,p2=x1+dist*.73, high=y-lift;
+  const dx=tip-p2,dy=y-high,mag=Math.hypot(dx,dy),ux=dx/mag,uy=dy/mag;
+  const endX=tip-ux*3*unit,endY=y-uy*3*unit,baseX=tip-ux*8*unit,baseY=y-uy*8*unit,w=3.5*unit;
+  return {line:'M'+x1+' '+y+'C'+p1+' '+high+' '+p2+' '+high+' '+endX+' '+endY,
+   head:'M'+tip+' '+y+'L'+(baseX-uy*w)+' '+(baseY+ux*w)+'L'+(baseX+uy*w)+' '+(baseY-ux*w)+'Z',
+   badgeX:(x1+3*p1+3*p2+endX)/8,badgeY:(y+6*high+endY)/8};
  }
- const dir=b.r>a.r?1:-1, ax=center(a)+local,bx=center(b)+local, ay=mid(a)+17*dir,tip=mid(b)-16*dir;
+ const dir=b.r>a.r?1:-1, ax=center(a),bx=center(b), ay=mid(a)+17*dir,tip=mid(b)-16*dir;
  const end=tip-3*unit*dir,base=tip-7*unit*dir,lead=(end-ay)*.57;
  return {line:'M'+ax+' '+ay+'C'+ax+' '+(ay+lead)+' '+bx+' '+(end-lead)+' '+bx+' '+end,head:'M'+bx+' '+tip+'L'+(bx-3.5*unit)+' '+base+'H'+(bx+3.5*unit)+'Z',badgeX:(ax+bx)/2,badgeY:(ay+end)/2};
 }
 function backOverlay(current,target,unit,shared){
  if(!current||!target)return '';
- const arrow=backGeometry(current,target,unit,shared);
+ const arrow=shared?routeGeometry(current,target,unit):backGeometry(current,target,unit);
  return '<g data-back-route="" data-to="'+E(target.label)+'">'+
-  '<path d="'+arrow.line+'" class="back-curve"/><path d="'+arrow.head+'" class="back-tip"/>'+
+  (shared?'':'<path d="'+arrow.line+'" class="back-curve"/><path d="'+arrow.head+'" class="back-tip"/>')+
   '<g class="back-badge" transform="translate('+arrow.badgeX+' '+arrow.badgeY+') scale('+unit+')">'+
   '<circle r="11"/><path transform="translate(-12 -12)" d="M10 7 6 11l4 4M6 11h8a4 4 0 0 1 4 4"/></g></g>';
 }
+function paintBack(current,target,suggested){
+ q('#stage-back').innerHTML=q('#showBack').checked?backOverlay(current,target,600/Math.max(240,q('#stage').getBoundingClientRect().width),suggested?.id===target?.id):'';
+}
+q('#showBack').addEventListener('change',()=>{
+ const target=all.find(c=>c.id===undoStack.at(-1)?.state.id),current=all.find(c=>c.id===state.id);
+ const predicted=choose(all,state,'ArrowDown')??choose(all,state,'ArrowUp');
+ paintBack(current,target,predicted);
+});
 function diagram(cells,opts={}){
  const unit=opts.screenUnit??1;
  const preview=opts.preview, current=cells.find(c=>c.id===opts.active);
@@ -601,7 +642,7 @@ function refresh(){
  drawMiniatures(current,anchor);
  const suggested=all.find(c=>c.id===predicted?.id);
  art.innerHTML=diagram(all,{active:current.id,axis:state.axis==='v'?state.x:center(current),preview:suggested?.id,screenUnit:600/Math.max(240,stage.getBoundingClientRect().width)});
- q('#stage-back').innerHTML=backOverlay(current,backTo,600/Math.max(240,stage.getBoundingClientRect().width),suggested?.id===backTo?.id);
+ paintBack(current,backTo,suggested);
  stage.setAttribute('aria-label',suggested?'Ряды карточек. Стрелка '+direction+': '+current.label+' → '+suggested.label:'Ряды карточек. Нет соседнего ряда.');
  const moved=previous&&previous!==current.id;
  if(moved&&!motion.matches){
@@ -878,7 +919,7 @@ window.addEventListener('scroll',()=>opened?.reposition(),{capture:true,passive:
 window.addEventListener('resize',()=>opened?.reposition());
 installPickers([q('#widthMode')]);
 const rowStepSync=new Map();
-const minimumFor=row=>Math.max(MIN_CELLS,slotsTaken(row).length);
+const minimumFor=row=>rowLimits(slotsTaken(row))[0], maximumFor=row=>rowLimits(slotsTaken(row))[1];
 function syncSteppers(){for(const sync of rowStepSync.values())sync();}
 function makeStepper(field,index){
  const label='Ряд '+(index+1);
@@ -891,10 +932,10 @@ function makeStepper(field,index){
  const [minus,plus]=wrap.querySelectorAll('button'),value=wrap.querySelector('output');
  const sync=()=>{
   const n=+field.value;value.textContent=String(n);
-  minus.setAttribute('aria-disabled',String(n<=minimumFor(index)));plus.setAttribute('aria-disabled',String(n>=MAX_CELLS));
+  minus.setAttribute('aria-disabled',String(n<=minimumFor(index)));plus.setAttribute('aria-disabled',String(n>=maximumFor(index)));
  };
  function change(by){
-  const next=+field.value+by;if(next<minimumFor(index)||next>MAX_CELLS)return;
+  const next=+field.value+by;if(next<minimumFor(index)||next>maximumFor(index))return;
   field.value=String(next);sync();applyRowCount();
  }
  minus.addEventListener('click',()=>change(-1));plus.addEventListener('click',()=>change(1));
@@ -941,47 +982,107 @@ q('#removeRow').addEventListener('click',()=>{
  if(q('#removeRow').hidden)q('#addRow').focus({preventScroll:true});
 });
 
-let tallDraft={row:0,span:2,side:'right'};
-function validTall(row,span,side){
- if(row<0||row+span>rows.length)return false;
- return Array.from({length:span},(_,i)=>row+i).every(r=>{
-  const booked=slotsTaken(r);
-  return booked.length<+rows[r].value&&!booked.some(x=>x.side===side);
- });
+let matrixAnchor=null,matrixDraft=null,matrixPointer=null;
+const matrix=q('#tallMatrix'),editor=q('#tallDialog');
+const matrixCell=(r,c)=>matrix.querySelector('[data-m-row="'+r+'"][data-m-col="'+c+'"]');
+const point=el=>({r:+el.dataset.mRow,c:+el.dataset.mCol});
+const samePoint=(a,b)=>a.r===b.r&&a.c===b.c;
+const boxBetween=(a,b)=>({row:Math.min(a.r,b.r),span:Math.abs(a.r-b.r)+1,a:Math.min(a.c,b.c),b:Math.max(a.c,b.c)+1});
+const includesPoint=(box,p)=>box.row<=p.r&&p.r<box.row+box.span&&box.a<=p.c&&p.c<box.b;
+const overlaps=(a,b)=>a.row<b.row+b.span&&b.row<a.row+a.span&&a.a<b.b&&b.a<a.b;
+function matrixError(d){
+ if(!d)return '';
+ if(tallCards.some(x=>overlaps(d,x)))return 'Здесь уже есть нарисованная карточка.';
+ for(let r=d.row;r<d.row+d.span;r++)if(rowLimits([...slotsTaken(r),d])[0]>MAX_CELLS)return 'В одном из рядов больше шести карточек. Выбери область шире.';
+ return '';
 }
-function updateSpanBadge(){q('#spanBadge').textContent=tallCards.length?String(tallCards.length):'';}
-function renderTallDialog(){
- document.querySelectorAll('[data-span-size]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.spanSize===tallDraft.span)));
- document.querySelectorAll('[data-span-side]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.spanSide===tallDraft.side)));
- const currentRow=Math.min(tallDraft.row,rows.length-tallDraft.span);tallDraft.row=currentRow;
- q('#spanRows').innerHTML=rows.slice(0,rows.length-tallDraft.span+1).map((_,r)=>'<button type="button" data-span-row="'+r+'" aria-pressed="'+(r===currentRow)+'">'+(r+1)+'</button>').join('');
- const ok=validTall(currentRow,tallDraft.span,tallDraft.side);
- q('#applyTall').disabled=!ok;
- q('#spanMessage').textContent=ok?'Ряды '+(currentRow+1)+'–'+(currentRow+tallDraft.span)+', '+(tallDraft.side==='left'?'слева.':'справа.'):'Здесь уже занято. Выбери другой ряд или сторону.';
- q('#tallList').innerHTML=tallCards.map(x=>'<li><span>Ряды '+(x.row+1)+'–'+(x.row+x.span)+' · '+(x.side==='left'?'слева':'справа')+'</span><button type="button" data-remove-span="'+x.id+'" aria-label="Убрать высокую карточку, ряды '+(x.row+1)+'–'+(x.row+x.span)+'">×</button></li>').join('');
+function syncMatrixLayout(){
+ rows.forEach((f,r)=>{f.value=String(Math.max(minimumFor(r),Math.min(maximumFor(r),+f.value)));});
+ syncSteppers();
+ q('#spanBadge').textContent=tallCards.length?String(tallCards.length):'';
+ applyRowCount();
+}
+function renderMatrix(){
+ const cells=configuredLayout();
+ matrix.innerHTML='<svg class="matrix-preview" viewBox="0 0 600 '+(rows.length*60)+'" preserveAspectRatio="none" aria-hidden="true">'+cells.map(c=>{
+  const y=c.r*60+4,h=(c.span??1)*60-8,d=c.id.startsWith('tall-');
+  return '<rect x="'+(c.x+3)+'" y="'+y+'" width="'+Math.max(1,c.w-6)+'" height="'+h+'" rx="6" fill="'+(d?'#594250':'#302c37')+'"/>'+
+  '<text x="'+center(c)+'" y="'+(y+h/2)+'" fill="'+(d?'#f0cad8':'#aaa3b6')+'" font-size="16" font-family="Ivi Sans, sans-serif" dominant-baseline="central" text-anchor="middle">'+E(c.label)+'</text>';
+ }).join('')+'</svg>'+
+ rows.map((_,r)=>Array.from({length:GRID_COLUMNS},(_,c)=>{
+  const filled=tallCards.some(x=>includesPoint(x,{r,c}));
+  return '<button type="button" class="matrix-cell" data-m-row="'+r+'" data-m-col="'+c+'" '+(filled?'data-filled aria-disabled="true" ':'')+'tabindex="'+(r===0&&c===0?'0':'-1')+'" aria-label="Ряд '+(r+1)+', столбец '+(c+1)+(filled?', занято':'')+'"></button>';
+ }).join('')).join('')+
+ tallCards.map(x=>'<button type="button" class="matrix-remove" data-remove-drawn="'+x.id+'" style="left:calc('+100*x.b/GRID_COLUMNS+'% - 4px);top:calc('+x.row+' * var(--pitch))" aria-label="Убрать карточку '+E(cells.find(c=>c.id==='tall-'+x.id)?.label??'')+'">×</button>').join('')+
+ '<div class="matrix-select" aria-hidden="true" hidden><span></span></div>';
+ paintMatrix();
+}
+function paintMatrix(hover){
+ const d=hover??matrixDraft,badge=matrix.querySelector('.matrix-select'),error=matrixError(d);
+ badge.hidden=!d;badge.toggleAttribute('data-invalid',Boolean(error));
+ if(d){
+  Object.assign(badge.style,{left:'calc('+100*d.a/GRID_COLUMNS+'% + 3px)',width:'calc('+100*(d.b-d.a)/GRID_COLUMNS+'% - 6px)',top:'calc('+d.row+' * var(--pitch) + 3px)',height:'calc('+d.span+' * var(--pitch) - 6px)'});
+  badge.firstElementChild.textContent=(d.b-d.a)+' × '+d.span;
+ }
+ q('#applyTall').disabled=!matrixDraft||!!matrixError(matrixDraft)||!!matrixAnchor||!!matrixPointer;
+ q('#spanMessage').textContent=error||(matrixAnchor?'Выбери второй угол.':d?'Клеток: '+(d.b-d.a)+' × '+d.span: tallCards.length?'× на карточке убирает её из схемы.':'Выдели область на сетке.');
+}
+function selectPoint(p){
+ if(matrixAnchor){matrixDraft=boxBetween(matrixAnchor,p);matrixAnchor=null;}
+ else if(!tallCards.some(x=>includesPoint(x,p))){matrixAnchor=p;matrixDraft=null;}
+ paintMatrix(matrixAnchor?boxBetween(p,p):undefined);
+}
+function focusMatrix(button){
+ if(!button)return;matrix.querySelector('.matrix-cell[tabindex="0"]')?.setAttribute('tabindex','-1');button.tabIndex=0;button.focus({preventScroll:true});
 }
 q('#openTall').addEventListener('click',()=>{
- const cell=all.find(c=>c.id===state.id);
- tallDraft={row:Math.min(state.lane??cell.r,rows.length-2),span:2,side:center(cell)<300?'left':'right'};
- renderTallDialog();q('#tallDialog').showModal();q('#spanRows [aria-pressed=true]')?.focus();
+ matrixAnchor=matrixDraft=matrixPointer=null;renderMatrix();editor.showModal();
+ matrix.parentElement.scrollTop=0;focusMatrix(matrix.querySelector('.matrix-cell'));
 });
-q('#tallDialog').addEventListener('click',e=>{
- const button=e.target.closest('button');
- if(!button)return;
- if(button.dataset.spanSize)tallDraft.span=+button.dataset.spanSize;
- else if(button.dataset.spanSide)tallDraft.side=button.dataset.spanSide;
- else if(button.dataset.spanRow!==undefined)tallDraft.row=+button.dataset.spanRow;
- else if(button.dataset.removeSpan){tallCards=tallCards.filter(x=>x.id!==+button.dataset.removeSpan);syncSteppers();updateSpanBadge();applyRowCount();}
- else return;
- renderTallDialog();
- if(button.dataset.spanRow!==undefined)q('#spanRows [aria-pressed=true]')?.focus();
- if(button.dataset.removeSpan)q('#spanRows [aria-pressed=true]')?.focus();
+matrix.addEventListener('pointerdown',e=>{
+ const hit=e.target.closest('.matrix-cell');
+ if(!hit||e.button!==0||e.pointerType==='touch'||matrixPointer)return;
+ const from=point(hit);
+ if(!matrixAnchor&&hit.hasAttribute('data-filled'))return;
+ matrixPointer={id:e.pointerId,from,to:from};
+});
+function matrixHit(e){
+ const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.matrix-cell');
+ return hit&&matrix.contains(hit)?point(hit):null;
+}
+matrix.addEventListener('pointermove',e=>{
+ const p=matrixHit(e);if(!p)return;
+ if(matrixPointer?.id===e.pointerId){
+  matrixPointer.to=p;paintMatrix(boxBetween(matrixPointer.from,p));
+ }else if(matrixAnchor&&e.pointerType!=='touch'){paintMatrix(boxBetween(matrixAnchor,p));}
+});
+window.addEventListener('pointerup',e=>{
+ if(matrixPointer?.id!==e.pointerId)return;
+ const {from}=matrixPointer,p=matrixHit(e);matrixPointer=null;
+ if(p&&!samePoint(from,p)){matrixDraft=boxBetween(from,p);matrixAnchor=null;paintMatrix();return;}
+ if(p)selectPoint(p);else paintMatrix();
+});
+window.addEventListener('pointercancel',e=>{if(matrixPointer?.id===e.pointerId){matrixPointer=null;paintMatrix();}});
+matrix.addEventListener('click',e=>{
+ const remove=e.target.closest('[data-remove-drawn]');
+ if(remove){
+  tallCards=tallCards.filter(x=>x.id!==+remove.dataset.removeDrawn);matrixAnchor=matrixDraft=null;
+  syncMatrixLayout();renderMatrix();focusMatrix(matrix.querySelector('.matrix-cell'));return;
+ }
+ const hit=e.target.closest('.matrix-cell');if(hit&&(e.detail===0||e.pointerType==='touch'))selectPoint(point(hit));
+});
+matrix.addEventListener('keydown',e=>{
+ const hit=e.target.closest('.matrix-cell');
+ const shifts={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+ if(!hit||!shifts[e.key])return;
+ e.preventDefault();e.stopPropagation();
+ const {r,c}=point(hit),[dr,dc]=shifts[e.key],dest=matrixCell(r+dr,c+dc);
+ if(dest){focusMatrix(dest);dest.scrollIntoView({block:'nearest'});if(matrixAnchor)paintMatrix(boxBetween(matrixAnchor,point(dest)));}
 });
 q('#applyTall').addEventListener('click',()=>{
- if(!validTall(tallDraft.row,tallDraft.span,tallDraft.side))return;
- tallCards.push({...tallDraft,id:++nextTallId});
- syncSteppers();updateSpanBadge();applyRowCount();q('#tallDialog').close();
+ if(!matrixDraft||matrixError(matrixDraft))return;
+ tallCards.push({...matrixDraft,id:++nextTallId});
+ syncMatrixLayout();editor.close();
 });
-
 reset();
 </script></body></html>
