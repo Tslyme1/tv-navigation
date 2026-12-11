@@ -405,7 +405,7 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 .board-heading{flex-wrap:wrap}
 .board-title{margin-inline-end:auto}
 .back-toggle{display:inline-flex;align-self:center;align-items:center;gap:9px;margin-inline-end:clamp(8px,2vw,24px);color:var(--muted);font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap}
-.edit-layout{display:flex;align-items:center;gap:7px;align-self:flex-start;margin:0;padding:4px 0}
+.edit-layout{display:flex;align-items:center;gap:7px;justify-self:start;margin:1px 0 0;padding:3px 0}
 .edit-layout svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 .matrix-row-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .matrix-row-tools button:disabled{opacity:.42;cursor:default}
@@ -454,6 +454,26 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
 #bench > article.info-tile{grid-template-rows:auto minmax(0,1fr)}
 #bench > article.info-tile .ref-head{grid-template-columns:minmax(0,1fr);align-content:start}
 #bench > article.info-tile .rule-sketch{width:100%;height:100%;max-width:290px}
+
+.matrix-scroll{padding:0 6px 6px;max-height:min(50dvh,422px)}
+.matrix-canvas{--pitch:54px;display:grid;grid-template-columns:24px minmax(0,1fr) 36px;grid-template-rows:auto auto auto;align-items:start;padding-block:4px;min-width:0}
+.matrix-canvas .matrix-board{--pitch:inherit;grid-column:2;grid-row:2;border-radius:8px}
+.matrix-columns{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(6,1fr);text-align:center;align-items:center;height:26px;font-size:12px;color:var(--muted)}
+.matrix-row-labels,.matrix-row-actions{display:grid;grid-auto-rows:var(--pitch);grid-row:2;align-items:center;justify-items:center}
+.matrix-row-labels{grid-column:1;font-size:12px;font-weight:650;color:var(--muted)}
+.matrix-row-actions{grid-column:3}
+.matrix-row-remove{width:29px;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted);font:650 18px/1 "Ivi Sans",sans-serif;cursor:pointer}
+.matrix-row-remove:hover,.matrix-row-remove:focus-visible{background:#533040;color:#ffadc4}
+.matrix-row-remove:disabled{opacity:.3;cursor:default}
+.matrix-row-labels .pending-remove{color:#ffadc4}
+.matrix-row-warning{display:none;pointer-events:none;position:absolute;inset-inline:1px;height:calc(var(--pitch) - 2px);top:calc(var(--remove-row) * var(--pitch) + 1px);z-index:4;border:1px solid #ff6489;border-radius:7px;background:#ff64892b}
+.matrix-board[data-removing] .matrix-row-warning{display:block}
+.matrix-next-row{grid-row:3;grid-column:1;text-align:center;align-self:center;color:var(--muted);font-size:12px;padding-top:5px}
+.matrix-add-row{grid-row:3;grid-column:2;min-height:var(--pitch);margin-top:5px;border:1px dashed #51495c;border-radius:8px;background:#ffffff05;color:var(--muted);font:650 14px "Ivi Sans",sans-serif;cursor:pointer}
+.matrix-add-row:hover,.matrix-add-row:focus-visible{border-color:#ff6489;background:#ff648920;color:#ffd9e5}
+.matrix-add-row:disabled{cursor:default;opacity:.5}
+.matrix-dimensions{font-size:12px}
+@media(max-width:460px){.matrix-canvas{--pitch:46px;grid-template-columns:20px minmax(0,1fr) 33px}.matrix-add-row{font-size:13px}}
 </style></head>
 <body><header class="page-header"><svg class="ivi-logo" viewBox="0 0 61 32.16" role="img" aria-label="Иви"><defs><linearGradient id="header_w1wye70" gradientUnits="objectBoundingBox" x1="1.1" y1="1.6" x2="0" y2="-0.04"><stop offset="0.8" stop-color="#f30745"/><stop offset="0.98" stop-color="#ffbcce"/></linearGradient><linearGradient id="header_w1wye71" gradientUnits="objectBoundingBox" x1="0.46" y1="0.5" x2="0.09" y2="0.44"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient><linearGradient id="header_w1wye72" gradientUnits="objectBoundingBox" x1="0.29" y1="0.99" x2="0.55" y2="0.38"><stop offset="0.15" stop-color="#fff"/><stop offset="0.62" stop-color="rgba(255, 255, 255, 0.6)"/><stop offset="1" stop-color="rgba(255, 255, 255, 0)"/></linearGradient></defs>
   <path d="M31.781 17.882C30.298 30.810 27.210 33.263 14.281 31.781C1.354 30.297 -1.099 27.209 0.383 14.281C1.866 1.353 4.955 -1.100 17.883 0.383C30.811 1.866 33.264 4.954 31.781 17.882C31.781 17.882 31.781 17.882 31.781 17.882Z" fill-rule="nonzero" fill="url(#header_w1wye70)" />
@@ -463,7 +483,7 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
   <path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="#FFFFFF" /></svg></header>
 <main><section id="lab" aria-label="Попробовать с пульта">
 <div class="card tester" tabindex="0" aria-label="Интерактивная схема навигации с пульта">
-<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="constructor-insights" aria-label="Маршрут и карта"><button type="button" class="row-action edit-layout" id="openTall"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5 2 2M3 13l.6-2.9L11 2.7a1 1 0 0 1 1.4 0l.9.9a1 1 0 0 1 0 1.4l-7.4 7.4Z"/></svg>Редактировать схему</button><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Карта рядов</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
+<div class="constructor"><aside id="configure" class="config-panel" aria-label="Настройки конструктора"><h2>Конструктор</h2><div class="controls" id="rowControls"><input type="hidden" id="r0" value="4"><input type="hidden" id="r1" value="3"><input type="hidden" id="r2" value="2"></div><div class="constructor-insights" aria-label="Маршрут и карта"><div class="mini-overview" aria-labelledby="miniMapTitle"><div class="map-heading"><p id="miniMapTitle">Схема</p><div class="anchor-note" id="anchorNote">Центр: <strong id="anchorName"></strong></div></div><svg id="miniMap" viewBox="0 0 160 60" preserveAspectRatio="xMinYMid meet" role="img"></svg><button type="button" class="row-action edit-layout" id="openTall"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5 2 2M3 13l.6-2.9L11 2.7a1 1 0 0 1 1.4 0l.9.9a1 1 0 0 1 0 1.4l-7.4 7.4Z"/></svg>Редактировать</button></div><div class="insights-route"><div class="route-heading"><div class="insights-label">Маршрут</div><button type="button" id="reset" class="reset-route">Сначала</button></div><div class="history-viewport"><p class="status" id="status" aria-live="polite"></p></div></div></div>
 </aside><div class="board"><div class="board-heading"><div class="board-title"><h1>Навигация с пульта</h1></div><label class="back-toggle"><input type="checkbox" id="showBack" checked><span>Путь назад</span></label><div class="width-setting"><label>Ширина карточек<select id="widthMode"><option value="fill">В ряд до края</option><option value="equal">Одинаковая ширина</option></select></label></div></div><div class="stage-viewport"><div class="stage-scroll"><svg id="stage" viewBox="0 0 600 245" role="group" aria-label="Ряды карточек"><g id="stage-art"></g><rect id="focus-frame" rx="5" aria-hidden="true" visibility="hidden"/><g id="stage-back" aria-hidden="true" pointer-events="none"></g></svg></div><div class="scroll-track" aria-hidden="true"><span class="scroll-thumb"></span></div></div></div><div class="pad" aria-label="Пульт"><svg class="ivi-logo" viewBox="7 8 54 16" role="img" aria-label="Иви"><path transform="matrix(1 0 0 1 7.53 8.302)" d="M13.860 0.000C12.557 0.000 11.514 0.521 10.471 2.057C10.471 2.057 6.415 8.169 6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 10.470 6.576 10.470 6.576C10.470 6.576 10.123 11.588 10.123 11.588C9.949 13.616 11.050 15.006 13.049 15.006C14.903 15.006 16.119 13.905 16.235 12.254C16.235 12.254 16.873 3.418 16.873 3.418C17.018 1.680 16.178 0.000 13.860 0.000C13.860 0.000 13.860 0.000 13.860 0.000Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 7.524 8.306)" d="M6.415 8.169C6.415 8.169 6.792 3.418 6.792 3.418C6.908 1.622 5.778 0.000 3.779 0.000C1.925 0.000 0.766 1.246 0.650 2.839C0.650 2.839 0.012 11.588 0.012 11.588C-0.132 13.761 0.997 15.007 2.793 15.007C4.589 15.007 5.719 13.703 6.560 12.515C6.560 12.515 6.415 8.169 6.415 8.169Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 25.803 8.278)" d="M31.479 0.000C30.189 0.000 29.116 0.516 28.097 2.065C28.097 2.065 24.036 8.191 24.036 8.191C24.036 8.191 24.403 3.410 24.403 3.410C24.539 1.617 23.412 0.001 21.401 0.001C19.527 0.001 18.373 1.264 18.264 2.853C18.264 2.853 17.626 11.586 17.626 11.586C17.476 13.787 18.603 15.009 20.451 15.009C22.299 15.009 23.357 13.746 24.172 12.523C24.172 12.523 28.097 6.588 28.097 6.588C28.097 6.588 27.744 11.586 27.744 11.586C27.595 13.637 28.668 15.009 30.678 15.009C32.539 15.009 33.734 13.909 33.856 12.251C33.856 12.251 34.508 3.409 34.508 3.409C34.630 1.698 33.788 0.000 31.479 0.000C31.479 0.000 31.479 0.000 31.479 0.000ZM16.023 10.798C16.023 8.801 14.502 7.510 12.492 7.253C14.366 6.859 16.010 5.622 16.010 3.612C16.010 1.385 14.285 0.122 11.120 0.135C11.120 0.135 4.710 0.135 4.710 0.135C1.749 0.135 0.649 1.331 0.418 4.590C0.418 4.590 0.037 10.050 0.037 10.050C-0.221 13.717 0.825 14.872 4.438 14.872C4.438 14.872 10.577 14.872 10.577 14.872C14.108 14.872 16.023 13.419 16.023 10.797C16.023 10.797 16.023 10.798 16.023 10.798ZM9.965 10.404C9.965 11.667 8.988 12.265 7.358 12.265C7.358 12.265 5.630 12.251 5.630 12.251C5.630 12.251 5.901 10.472 6.075 8.693C6.075 8.693 7.656 8.693 7.656 8.693C9.015 8.693 9.965 9.249 9.965 10.404C9.965 10.404 9.965 10.404 9.965 10.404ZM10.033 4.428C10.033 5.514 9.151 6.166 7.588 6.166C7.588 6.166 6.289 6.166 6.289 6.166C6.289 6.166 6.418 4.185 6.334 2.757C6.334 2.757 7.765 2.757 7.765 2.757C9.191 2.757 10.033 3.368 10.033 4.427C10.033 4.427 10.033 4.428 10.033 4.428Z" fill-rule="nonzero" fill="currentColor" /><path transform="matrix(1 0 0 1 8.172 8.301)" d="M6.155 3.172C6.155 1.515 5.084 0.000 3.113 0.000C1.143 0.000 0.000 1.477 0.000 3.071C0.000 4.780 1.283 6.113 3.079 6.113C4.875 6.113 6.155 4.881 6.155 3.172C6.155 3.172 6.155 3.172 6.155 3.172Z" fill-rule="nonzero" fill="currentColor" /></svg><div class="remote-body"><div class="padgrid">
 <button type="button" aria-label="Вверх" data-key="ArrowUp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
 <button type="button" aria-label="Влево" data-key="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -476,8 +496,17 @@ main{--section-gap:clamp(42px,5.3vw,92px);--card-heading:clamp(18px,1.28vw,22px)
  <form method="dialog" class="tall-form">
   <div class="tall-heading"><h2 id="tallTitle">Редактировать схему</h2><button class="tall-close" value="cancel" aria-label="Закрыть">×</button></div>
   <p class="tall-intro" id="matrixIntro">Нажми на клетку, чтобы добавить карточку 1 × 1. Протяни по сетке, чтобы сделать её больше.</p>
-  <div class="matrix-scroll"><div class="matrix-board" id="tallMatrix" role="group" aria-describedby="matrixIntro" aria-label="Сетка карточек"></div></div>
-  <div class="matrix-row-tools"><button type="button" id="draftAddRow" class="row-action"><span aria-hidden="true">+</span> Добавить ряд</button><button type="button" id="draftRemoveRow" class="row-action" title="Убрать последний ряд"><span aria-hidden="true">−</span> Убрать ряд</button></div>
+  <div class="matrix-scroll">
+   <div class="matrix-canvas">
+    <div class="matrix-columns" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    <div id="matrixRowLabels" class="matrix-row-labels" aria-hidden="true"></div>
+    <div class="matrix-board" id="tallMatrix" role="group" aria-describedby="matrixIntro matrixDimensions" aria-label="Сетка карточек"></div>
+    <div id="matrixRowActions" class="matrix-row-actions" aria-label="Удаление рядов"></div>
+    <span id="matrixNextRow" class="matrix-next-row" aria-hidden="true"></span>
+    <button type="button" id="draftAddRow" class="matrix-add-row"></button>
+   </div>
+  </div>
+  <span id="matrixDimensions" class="tall-intro matrix-dimensions">6 колонок по ширине экрана. Новые ряды добавляются снизу.</span>
   <div class="matrix-footer"><p id="spanMessage" class="span-message" aria-live="polite"></p><button type="button" id="applyTall" class="tall-apply" disabled>Сохранить изменения</button></div>
  </form>
 </dialog>
@@ -979,7 +1008,8 @@ function makeRow(value){
  q('#rowControls').append(field);const index=rows.length;rows.push(field);makeStepper(field,index);
 }
 let draftCounts=[],draftCards=[],draftNextId=0,draftDirty=false,matrixPointer=null,matrixNotice='',ignoreMatrixClick=false;
-const matrix=q('#tallMatrix'),editor=q('#tallDialog');
+const matrix=q('#tallMatrix'),editor=q('#tallDialog'),matrixScroll=matrix.closest('.matrix-scroll');
+const rowName=i=>String.fromCharCode(65+i);
 const matrixCell=(r,c)=>matrix.querySelector('[data-m-row="'+r+'"][data-m-col="'+c+'"]');
 const point=el=>({r:+el.dataset.mRow,c:+el.dataset.mCol});
 const boxBetween=(a,b)=>({row:Math.min(a.r,b.r),span:Math.abs(a.r-b.r)+1,a:Math.min(a.c,b.c),b:Math.max(a.c,b.c)+1});
@@ -1017,9 +1047,14 @@ function renderMatrix(focusPoint){
   return '<button type="button" class="matrix-cell" data-m-row="'+r+'" data-m-col="'+c+'" '+(filled?'data-filled aria-disabled="true" ':'')+'tabindex="'+(r===start.r&&c===start.c?'0':'-1')+'" aria-label="Ряд '+(r+1)+', столбец '+(c+1)+(filled?', занято':'')+'"></button>';
  }).join('')).join('')+
  draftCards.map(x=>'<button type="button" class="matrix-remove" data-remove-drawn="'+x.id+'" style="left:calc('+100*x.b/GRID_COLUMNS+'% - 4px);top:calc('+x.row+' * var(--pitch))" aria-label="Убрать карточку '+E(cells.find(c=>c.id==='tall-'+x.id)?.label??'')+'">×</button>').join('')+
- '<div class="matrix-select" aria-hidden="true" hidden><span></span></div>';
- q('#draftAddRow').disabled=draftCounts.length>=ROW_LIMIT;
- q('#draftRemoveRow').disabled=draftCounts.length<=1;
+ 
+ '<div class="matrix-select" aria-hidden="true" hidden><span></span></div><div class="matrix-row-warning" aria-hidden="true"></div>';
+ matrix.removeAttribute('data-removing');
+ q('#matrixRowLabels').innerHTML=draftCounts.map((_,r)=>'<span>'+rowName(r)+'</span>').join('');
+ q('#matrixRowActions').innerHTML=draftCounts.map((_,r)=>'<button type="button" class="matrix-row-remove" data-remove-row="'+r+'" '+(draftCounts.length===1?'disabled ':'')+'title="Убрать ряд '+rowName(r)+'" aria-label="Убрать ряд '+rowName(r)+'">−</button>').join('');
+ const canAdd=draftCounts.length<ROW_LIMIT, next=rowName(draftCounts.length),append=q('#draftAddRow');
+ q('#matrixNextRow').textContent=canAdd?next:'';
+ append.disabled=!canAdd;append.textContent=canAdd?'＋ Добавить ряд '+next:'Максимум 26 рядов';
  paintMatrix();
 }
 function paintMatrix(box){
@@ -1046,10 +1081,10 @@ function addDraft(box,focusPoint){
 }
 q('#openTall').addEventListener('click',()=>{
  draftCounts=rows.map(x=>+x.value);draftCards=tallCards.map(x=>({...x}));draftNextId=nextTallId;draftDirty=false;matrixPointer=null;ignoreMatrixClick=false;matrixNotice='';
- renderMatrix();editor.showModal();matrix.parentElement.scrollTop=0;focusMatrix(matrixCell(0,0));
+ renderMatrix();editor.showModal();matrixScroll.scrollTop=0;focusMatrix(matrixCell(0,0));
 });
 function matrixHit(e){
- const b=matrix.getBoundingClientRect(),scroll=matrix.parentElement.getBoundingClientRect();
+ const b=matrix.getBoundingClientRect(),scroll=matrixScroll.getBoundingClientRect();
  const px=Math.max(b.left,Math.min(b.right-.1,e.clientX)),py=Math.max(b.top,scroll.top,Math.min(b.bottom-.1,scroll.bottom-.1,e.clientY));
  return {c:Math.max(0,Math.min(GRID_COLUMNS-1,Math.floor((px-b.left)/b.width*GRID_COLUMNS))),r:Math.max(0,Math.min(draftCounts.length-1,Math.floor((py-b.top)/b.height*draftCounts.length)))};
 }
@@ -1071,7 +1106,7 @@ matrix.addEventListener('pointerout',e=>{if(!matrixPointer&&!matrix.contains(e.r
 matrix.addEventListener('pointerup',e=>{
  if(matrixPointer?.id!==e.pointerId)return;
  const {from}=matrixPointer,p=matrixHit(e);matrixPointer=null;
- const r=matrix.getBoundingClientRect(),v=matrix.parentElement.getBoundingClientRect();
+ const r=matrix.getBoundingClientRect(),v=matrixScroll.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>=r.right||e.clientY<Math.max(r.top,v.top)||e.clientY>=Math.min(r.bottom,v.bottom)){paintMatrix();return;}
  ignoreMatrixClick=true;addDraft(boxBetween(from,p),p);
 });
@@ -1100,14 +1135,32 @@ matrix.addEventListener('keydown',e=>{
 });
 q('#draftAddRow').addEventListener('click',()=>{
  if(draftCounts.length>=ROW_LIMIT)return;
- draftCounts.push(3);draftDirty=true;matrixNotice='';renderMatrix();
- matrix.parentElement.scrollTop=matrix.parentElement.scrollHeight;
+ const r=draftCounts.length;
+ draftCounts.push(3);draftDirty=true;matrixNotice='Ряд '+rowName(r)+' добавлен снизу.';renderMatrix();
+ matrixScroll.scrollTop=matrixScroll.scrollHeight;
+ if(q('#draftAddRow').disabled)focusMatrix(matrixCell(r,0));
 });
-q('#draftRemoveRow').addEventListener('click',()=>{
- if(draftCounts.length<=1)return;
- draftCounts.pop();draftCards=draftCards.flatMap(x=>x.row>=draftCounts.length?[]:[{...x,span:Math.min(x.span,draftCounts.length-x.row)}]);
- draftCounts=boundedCounts(draftCounts,draftCards);draftDirty=true;matrixNotice='';renderMatrix();
- if(q('#draftRemoveRow').disabled)q('#draftAddRow').focus({preventScroll:true});
+function highlightRow(r){
+ matrix.toggleAttribute('data-removing',r!==null);
+ if(r!==null)matrix.style.setProperty('--remove-row',r);
+ [...q('#matrixRowLabels').children].forEach((el,i)=>el.classList.toggle('pending-remove',i===r));
+}
+const rowActions=q('#matrixRowActions'),rowActionButton=e=>e.target.closest('[data-remove-row]:enabled');
+rowActions.addEventListener('pointerover',e=>{const el=rowActionButton(e);if(el)highlightRow(+el.dataset.removeRow);});
+rowActions.addEventListener('pointerout',e=>{if(rowActionButton(e)&&!e.target.contains(e.relatedTarget)){const focused=document.activeElement;highlightRow(rowActions.contains(focused)&&focused.matches('[data-remove-row]:focus-visible')?+focused.dataset.removeRow:null);}});
+rowActions.addEventListener('focusin',e=>{const el=rowActionButton(e);if(el&&el.matches(':focus-visible'))highlightRow(+el.dataset.removeRow);});
+rowActions.addEventListener('focusout',()=>highlightRow(null));
+rowActions.addEventListener('click',e=>{
+ const button=rowActionButton(e);if(!button||draftCounts.length<=1)return;
+ const r=+button.dataset.removeRow, keyboard=e.detail===0;
+ draftCounts.splice(r,1);
+ draftCards=draftCards.flatMap(x=>{
+  if(x.row>r)return [{...x,row:x.row-1}];
+  if(x.row+x.span<=r)return [x];
+  return x.span===1?[]:[{...x,span:x.span-1}];
+ });
+ draftCounts=boundedCounts(draftCounts,draftCards);draftDirty=true;matrixNotice='Ряд '+rowName(r)+' убран.';renderMatrix();
+ if(keyboard)(rowActions.querySelector('[data-remove-row="'+Math.min(r,draftCounts.length-1)+'"]:enabled')??q('#draftAddRow')).focus({preventScroll:true});
 });
 q('#applyTall').addEventListener('click',()=>{
  if(!draftDirty)return;
